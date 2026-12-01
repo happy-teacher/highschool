@@ -264,6 +264,15 @@ a.res-box code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;f
 /* 逐一出現動畫 */
 .frag{opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .45s ease}
 .frag.in{opacity:1;transform:none}
+
+/* 大大的 Q / A */
+.bigqa{justify-content:flex-start}
+.qa-wrap{flex:1;display:flex;align-items:center;gap:56px;padding:0 20px}
+.qa-mark{flex:none;width:230px;height:230px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size:150px;line-height:1}
+.qa-mark.q{background:#f5c518;color:#2b1a22}
+.qa-mark.a{background:#e64980;color:#fff}
+.qa-text{font-family:var(--f-display);font-size:60px;line-height:1.35}
+.qa-text b{color:#d6336c;font-weight:400}
 @media print{
   html,body{overflow:visible;background:#fff}
   #viewport{position:static;display:block}
@@ -365,6 +374,29 @@ a.res-box code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;f
   </div>
   <p class="muted small frag" style="margin-top:18px">「免試」不是不用考會考：會考仍是比序項目之一，只是不再用單一考試分數決定。</p>
 </section>
+
+<section class="slide bigqa" data-title="Q 為什麼還叫免試入學">
+  <div class="kicker">路徑一・一般入學管道</div>
+  <div class="qa-wrap">
+    <div class="qa-mark q">Q</div>
+    <p class="qa-text">為什麼明明有考會考，<br>還叫「<b>免試</b>入學」？</p>
+  </div>
+</section>
+
+<section class="slide bigqa" data-title="A 免試不等於不用考試">
+  <div class="kicker">路徑一・一般入學管道</div>
+  <div class="qa-wrap">
+    <div class="qa-mark a">A</div>
+    <div>
+      <p class="qa-text" style="font-size:52px">12年國教免試升學 <span style="color:#d6336c">≠</span> 不用考試</p>
+      <p style="font-size:30px;line-height:1.6;margin-top:18px">只是<b class="hl">不把考試當作決定升學的唯一標準</b>而已。</p>
+      <div class="answer" style="margin-top:26px;font-size:26px">教育部要求國中會考成績在升學審核時，<br><b>最多只能占總成績的三分之一</b>。</div>
+      <p class="small muted" style="margin-top:8px">以竹苗區為例：會考 30 分／總積分 100 分。</p>
+    </div>
+  </div>
+  <div class="foot">資料來源：<a href="https://www.ctee.com.tw/news/20230425700300-431204" target="_blank" rel="noopener" style="color:inherit">工商時報（2023/4/25）〈12年國教不是免試了嗎？為什麼免試入學還要考會考？〉</a></div>
+</section>
+
 
 <!-- 4c 外加名額 -->
 <section class="slide" data-title="外加名額 2%">
