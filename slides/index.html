@@ -284,6 +284,18 @@ table.pts tr.tot td{background:#cfe2fa;color:#163f70}
 /* 藍色調頁面 */
 .slide.blue{--accent:#2f6fb3;--accent-soft:#dbe9fb;--tint:#eef5fd;--line:#cfe2fa}
 .slide.blue b.hl{background:linear-gradient(transparent 58%,#bcd7f7 58%)}
+
+/* 志願表案例 */
+.wgs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.wg{font-size:15px;background:var(--tint);border-radius:999px;padding:4px 12px;display:inline-flex;align-items:center;gap:6px}
+.wg i,table.wish td i{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+table.wish{flex:1;border-collapse:separate;border-spacing:0;background:var(--tint);border-radius:14px;overflow:hidden;font-size:15.5px}
+table.wish th{white-space:nowrap;background:#e64980;color:#fff;font-weight:700;padding:6px 10px;text-align:left;font-size:15px}
+table.wish td{padding:4px 10px;border-bottom:1px solid #fff;line-height:1.25}
+table.wish td small{display:block;font-size:12px;color:var(--muted)}
+table.wish td i{margin-right:6px}
+table.wish td.n{font-family:var(--f-display);font-size:18px;color:#c2255c;text-align:center;width:46px}
+table.wish td.q{text-align:center;font-weight:700;width:52px}
 @media print{
   html,body{overflow:visible;background:#fff}
   #viewport{position:static;display:block}
@@ -712,6 +724,15 @@ table.pts tr.tot td{background:#cfe2fa;color:#163f70}
     <div class="card" style="--c:var(--warm)"><div class="face">📱</div><h3>失去學習動機</h3><ul style="padding-left:1.1em"><li>學業落後、對學習失去興趣</li><li>沉迷手機，渾渾噩噩勉強拿到畢業證書</li><li>或中途無法適應，選擇休學</li></ul></div>
   </div>
 </section>
+
+<section class="slide" data-title="案例：學業落後但願意上學" style="padding-top:36px">
+  <div class="kicker">高中三問・延伸思考・案例</div>
+  <h2 style="font-size:34px;margin-bottom:10px">案例：學業落後，但仍願意上學</h2>
+  <div class="wgs"><span class="wg"><i style="background:#64748b"></i>第 1 志願群：機械群（6/17）</span><span class="wg"><i style="background:#a0522d"></i>第 2 志願群：動力機械群（1/10）</span><span class="wg"><i style="background:#2e9e4f"></i>第 3 志願群：商業與管理群（6/23）</span><span class="wg"><i style="background:#2f6fdb"></i>第 4 志願群：學術群（7/36）</span></div>
+  <div class="row" style="gap:16px;align-items:flex-start"><table class="wish"><tr><th>志願</th><th>學校</th><th>群別・科別</th><th>名額</th></tr><tr><td class="n">1</td><td>市立臺中高工<small>臺中市南區</small></td><td><i style="background:#64748b"></i>機械科</td><td class="q">4</td></tr><tr><td class="n">2</td><td>市立臺中高工<small>臺中市南區</small></td><td><i style="background:#64748b"></i>板金科</td><td class="q">2</td></tr><tr><td class="n">3</td><td>市立臺中高工<small>臺中市南區</small></td><td><i style="background:#64748b"></i>電腦機械製圖科</td><td class="q">4</td></tr><tr><td class="n">4</td><td>市立臺中高工<small>臺中市南區</small></td><td><i style="background:#a0522d"></i>汽車科</td><td class="q">4</td></tr><tr><td class="n">5</td><td>國立興大附農<small>臺中市東區</small></td><td><i style="background:#64748b"></i>生物產業機電科</td><td class="q">2</td></tr><tr><td class="n">6</td><td>市立臺中一中<small>臺中市北區</small></td><td><i style="background:#2f6fdb"></i>普通科</td><td class="q">22</td></tr><tr><td class="n">7</td><td>市立臺中二中<small>臺中市北區</small></td><td><i style="background:#2f6fdb"></i>普通科</td><td class="q">20</td></tr><tr><td class="n">8</td><td>市立文華高中<small>臺中市西屯區</small></td><td><i style="background:#2f6fdb"></i>普通科</td><td class="q">17</td></tr><tr><td class="n">9</td><td>市立豐原高中<small>臺中市豐原區</small></td><td><i style="background:#2f6fdb"></i>普通科</td><td class="q">14</td></tr><tr><td class="n">10</td><td>市立大甲高工<small>臺中市大甲區</small></td><td><i style="background:#64748b"></i>製圖科</td><td class="q">2</td></tr></table><table class="wish"><tr><th>志願</th><th>學校</th><th>群別・科別</th><th>名額</th></tr><tr><td class="n">11</td><td>私立明道中學<small>臺中市烏日區</small></td><td><i style="background:#2f6fdb"></i>普通科</td><td class="q">12</td></tr><tr><td class="n">12</td><td>私立新民高中<small>臺中市北區</small></td><td><i style="background:#64748b"></i>機電科</td><td class="q">2</td></tr><tr><td class="n">13</td><td>市立臺中家商<small>臺中市東區</small></td><td><i style="background:#2e9e4f"></i>會計事務科</td><td class="q">4</td></tr><tr><td class="n">14</td><td>市立臺中家商<small>臺中市東區</small></td><td><i style="background:#2e9e4f"></i>國際貿易科</td><td class="q">4</td></tr><tr><td class="n">15</td><td>市立臺中家商<small>臺中市東區</small></td><td><i style="background:#2e9e4f"></i>商業經營科</td><td class="q">8</td></tr><tr><td class="n">16</td><td>市立豐原高商<small>臺中市豐原區</small></td><td><i style="background:#2e9e4f"></i>國際貿易科</td><td class="q">8</td></tr><tr><td class="n">17</td><td>市立臺中家商<small>臺中市東區</small></td><td><i style="background:#2e9e4f"></i>資料處理科</td><td class="q">6</td></tr><tr><td class="n">18</td><td>市立豐原高商<small>臺中市豐原區</small></td><td><i style="background:#2e9e4f"></i>資料處理科</td><td class="q">6</td></tr><tr><td class="n">19</td><td>國立興大附中<small>臺中市大里區</small></td><td><i style="background:#2f6fdb"></i>普通科</td><td class="q">13</td></tr><tr><td class="n">20</td><td>國立中科實中<small>臺中市大雅區</small></td><td><i style="background:#2f6fdb"></i>普通科</td><td class="q">4</td></tr></table></div>
+  <p class="small muted" style="margin-top:8px">臺中區適性輔導安置志願表（實例，已去識別）；「預估安置人數」簡稱名額。</p>
+</section>
+
 
 <!-- 感謝老師們的辛勞 -->
 <section class="slide" data-title="感謝老師們的辛勞">
