@@ -320,9 +320,19 @@ tr.clk:hover td{background:var(--accent-soft)}
 .wave{animation:drift 9s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateX(14px)}}
 @media (prefers-reduced-motion:reduce){.link-line,.wave,.cloud,.school.lit .glow{animation:none}.bob{transition:none}}
+
+/* 定位失敗提示 */
+.geo-hint{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9999;background:#fff;border:2px solid #e8743b;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px 14px 18px;display:flex;align-items:center;gap:12px;max-width:min(560px,calc(100vw - 24px));font-size:15px;line-height:1.5}
+.geo-hint[hidden]{display:none}
+.geo-hint b{display:block;font-size:17px;color:#c4521c}
+.geo-hint .gh-go{flex:none;border:0;border-radius:999px;background:#e8743b;color:#fff;padding:8px 16px;font-size:15px;cursor:pointer;font-family:inherit}
+.geo-hint .gh-x{flex:none;border:0;background:none;font-size:20px;line-height:1;color:#888;cursor:pointer;padding:4px}
+#town.pulse{outline:3px solid #e8743b;outline-offset:2px;animation:townPulse 1s ease 3}
+@keyframes townPulse{50%{outline-color:transparent}}
 </style>
 </head>
 <body>
+<div class="geo-hint" id="geoHint" role="alert" hidden><div><b>定位失敗，請改用選鄉鎮</b><span id="geoHintWhy"></span></div><button type="button" class="gh-go" id="geoHintGo">改用選鄉鎮</button><button type="button" class="gh-x" id="geoHintX" aria-label="關閉">×</button></div>
 <div class="wrap">
   <header>
     <h1>115學年新竹區適性安置高級中等學校地圖</h1>
@@ -1124,16 +1134,22 @@ function nearTown(lat,lng){return TOWN_PTS.reduce((b,t)=>{const d=Math.hypot(t[1
 const geoBtn=document.getElementById("geoAddr");
 async function locateAddr(){
   const raw=addrEl.value.trim();if(!raw){noteEl.textContent="請先輸入住址。";addrEl.focus();return}
-  geoBtn.disabled=true;geoBtn.textContent="定位中…";noteEl.textContent="正在查詢住址位置…";
+  geoHint.hidden=true;geoBtn.disabled=true;geoBtn.textContent="定位中…";noteEl.textContent="正在查詢住址位置…";
   const qs=addrQueries(raw);let hit=null,level=0;
   try{for(let i=0;i<qs.length;i++){if(i)await sleep(1100); // 免費服務每秒最多查一次
       hit=await geocode(qs[i]);if(hit){level=i;break}}}
-  catch(e){noteEl.textContent="目前無法連線查詢住址（預覽頁或網路限制）。請改選鄉鎮，或在地圖上點出家的位置。";geoBtn.disabled=false;geoBtn.textContent="用地址定位";return}
+  catch(e){noteEl.textContent="目前無法連線查詢住址（預覽頁或網路限制）。請改選鄉鎮，或在地圖上點出家的位置。";showGeoHint("目前無法連線查詢住址（可能同時太多人查詢），也可以在地圖上點出家的位置。");geoBtn.disabled=false;geoBtn.textContent="用地址定位";return}
   geoBtn.disabled=false;geoBtn.textContent="用地址定位";
-  if(!hit){noteEl.textContent="找不到這個住址。請確認有寫鄉鎮與路名（例如：竹東鎮北興路三段），或改用「在地圖上點出我家」。";return}
+  if(!hit){noteEl.textContent="找不到這個住址。請確認有寫鄉鎮與路名（例如：竹東鎮北興路三段），或改用「在地圖上點出我家」。";showGeoHint("找不到這個住址，也可以在地圖上點出家的位置。");return}
   setHome({lat:hit.lat,lng:hit.lng,town:nearTown(hit.lat,hit.lng),exact:true});flyHome();
   noteEl.textContent=level===0?"已依住址定位。距離是直線估算，實際通勤請按學校卡片裡的「查路線」。"
     :`查不到完整門牌，已定位到「${qs[level].split(",")[0]}」附近，誤差可能有數百公尺。若不準，可按「在地圖上點出我家」微調。`}
+
+const geoHint=document.getElementById("geoHint");
+function showGeoHint(why){document.getElementById("geoHintWhy").textContent=why;geoHint.hidden=false}
+document.getElementById("geoHintX").onclick=()=>{geoHint.hidden=true};
+document.getElementById("geoHintGo").onclick=()=>{geoHint.hidden=true;const s=document.getElementById("town");
+  s.scrollIntoView({behavior:"smooth",block:"center"});s.focus();s.classList.remove("pulse");void s.offsetWidth;s.classList.add("pulse");setTimeout(()=>s.classList.remove("pulse"),3200)};
 geoBtn.onclick=locateAddr;
 addrEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();locateAddr()}});
 document.getElementById("geoMe").onclick=()=>{
