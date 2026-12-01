@@ -260,12 +260,17 @@ a.res-box svg{width:132px;height:132px;display:block;flex:none}
 a.res-box b{display:block;font-family:var(--f-display);font-weight:400;font-size:26px;color:#c2255c}
 a.res-box span{display:block;font-size:16px;color:#6b4a57;margin:4px 0 8px}
 a.res-box code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;color:#c2255c;background:#fff0f6;border-radius:999px;padding:5px 12px}
+
+/* 逐一出現動畫 */
+.frag{opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .45s ease}
+.frag.in{opacity:1;transform:none}
 @media print{
   html,body{overflow:visible;background:#fff}
   #viewport{position:static;display:block}
   #deck{transform:none!important;width:auto;height:auto}
   .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;animation:none}
   #bar,#hud,#notesbox,#help,#overview{display:none!important}
+  .frag{opacity:1!important;transform:none!important}
 }
 </style>
 </head>
@@ -299,9 +304,9 @@ a.res-box code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;f
   <div class="kicker">WHY</div>
   <h2>家長在選填時，最常卡住的三件事</h2>
   <div class="grid3 tri">
-    <div class="card"><div class="num">1</div><h3 style="margin-top:14px">管道看不懂</h3><p>免試、適性輔導安置、各種期程與表件，簡章厚、名詞多，不知道孩子該走哪一條。</p><p class="small acc" style="margin-top:12px">→ 適性輔導安置說明：管道與期程</p></div>
-    <div class="card"><div class="num">2</div><h3 style="margin-top:14px">學校在哪、離家多遠</h3><p>名額表只有校名，家長很難想像通勤距離，也不知道同一區有哪些選擇。</p><p class="small acc" style="margin-top:12px">→ 安置學校地圖：位置與距離</p></div>
-    <div class="card"><div class="num">3</div><h3 style="margin-top:14px">群科差在哪</h3><p>「資料處理」和「商業經營」差在哪？孩子喜歡做菜就一定適合餐旅嗎？</p><p class="small acc" style="margin-top:12px">→ 群科小百科＋晤談提問</p></div>
+    <div class="card frag"><div class="num">1</div><h3 style="margin-top:14px">管道看不懂</h3><p>免試、適性輔導安置、各種期程與表件，簡章厚、名詞多，不知道孩子該走哪一條。</p><p class="small acc" style="margin-top:12px">→ 適性輔導安置說明：管道與期程</p></div>
+    <div class="card frag"><div class="num">2</div><h3 style="margin-top:14px">學校在哪、離家多遠</h3><p>名額表只有校名，家長很難想像通勤距離，也不知道同一區有哪些選擇。</p><p class="small acc" style="margin-top:12px">→ 安置學校地圖：位置與距離</p></div>
+    <div class="card frag"><div class="num">3</div><h3 style="margin-top:14px">群科差在哪</h3><p>「資料處理」和「商業經營」差在哪？孩子喜歡做菜就一定適合餐旅嗎？</p><p class="small acc" style="margin-top:12px">→ 群科小百科＋晤談提問</p></div>
   </div>
 </section>
 
@@ -718,9 +723,18 @@ a.res-box code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;f
     
     try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
   }
-  function go(d){show(cur+d);}
+  /* 逐一出現：.frag 元素按右鍵/空白鍵一個一個出現，全部出現後才換頁 */
+  function frags(s){return [].slice.call(s.querySelectorAll('.frag'));}
+  function setFrags(s,on){frags(s).forEach(function(f){f.classList.toggle('in',on);});}
+  function go(d){
+    var fs=frags(slides[cur]);
+    if(d>0){var nx=fs.filter(function(f){return !f.classList.contains('in');})[0];if(nx){nx.classList.add('in');return;}}
+    if(d<0){var shown=fs.filter(function(f){return f.classList.contains('in');});if(shown.length){shown[shown.length-1].classList.remove('in');return;}}
+    var from=cur;show(cur+d);
+    if(cur!==from)setFrags(slides[cur],d<0);
+  }
   var start=parseInt((location.hash||'').slice(1),10);
-  slides[0].classList.add('active');show(isNaN(start)?0:start-1);
+  slides[0].classList.add('active');show(isNaN(start)?0:start-1);setFrags(slides[cur],false);
 
   function toggleOv(){
     var ov=document.getElementById('overview');
@@ -728,7 +742,7 @@ a.res-box code{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;f
     ov.innerHTML='';
     slides.forEach(function(s,i){var b=document.createElement('button');b.type='button';
       b.innerHTML='<b>'+(i+1)+'</b>'+(s.getAttribute('data-title')||'');
-      if(i===cur)b.className='cur';b.onclick=function(){show(i);ov.classList.remove('on');};ov.appendChild(b);});
+      if(i===cur)b.className='cur';b.onclick=function(){show(i);setFrags(slides[cur],false);ov.classList.remove('on');};ov.appendChild(b);});
     ov.classList.add('on');
   }
   function fs(){if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}
