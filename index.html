@@ -103,6 +103,43 @@ h1 small{display:block;font-family:var(--f-body);font-size:.85rem;color:var(--mu
 .talk ol,.talk ul{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;font-size:.95rem}
 .talk-s b{display:block;font-weight:700}
 .chips{align-items:center}
+.dept-acts{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.wbtn{font:inherit;font-size:.8rem;border:1.5px solid #e8a33a;background:var(--surface);color:#8a5a00;border-radius:999px;padding:1px 10px;cursor:pointer;white-space:nowrap}
+.wbtn[aria-pressed="true"]{background:#ffd27a;border-color:#ffd27a;color:#4a3000}
+.wbtn.sm{padding:0 8px;font-size:.95rem;line-height:1.6}
+.wbtn:focus-visible,.wp-rm:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wish-fab{position:fixed;z-index:40;right:max(16px,calc(env(safe-area-inset-right,0px) + 12px));bottom:calc(16px + env(safe-area-inset-bottom,0px));font:inherit;font-family:var(--f-display);font-size:1rem;border:0;border-radius:999px;padding:12px 20px;background:#ffb43a;color:#3a2600;box-shadow:var(--shadow);cursor:pointer}
+.wish-fab b{display:inline-block;min-width:1.6em;margin-left:4px;padding:0 6px;border-radius:999px;background:#fff;color:#8a5a00;font-variant-numeric:tabular-nums}
+.wish-fab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+body.lock .wish-fab,body.lock .wish-panel{display:none}
+.wish-panel{position:fixed;z-index:45;top:calc(12px + env(safe-area-inset-top,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));right:max(12px,calc(env(safe-area-inset-right,0px) + 12px));width:min(400px,calc(100% - 24px));background:var(--surface);border-radius:24px;box-shadow:0 16px 40px rgba(18,70,90,.28);display:flex;flex-direction:column;overflow:hidden}
+@media (max-width:600px){.wish-panel{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));width:auto;top:auto;height:min(78vh,640px)}}
+.wp-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px 20px}
+.wp-head h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.25rem}
+.wp-x{box-shadow:none;background:var(--chip)}
+.wp-body{flex:1;overflow-y:auto;padding:4px 20px 12px;display:flex;flex-direction:column;gap:10px}
+.wp-foot{padding:12px 20px 16px;border-top:1.5px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.wp-foot:empty{display:none}
+.wp-groups{display:flex;flex-wrap:wrap;gap:6px}
+.wp-g{font-family:var(--f-display);font-size:.88rem;background:var(--accent-soft);border-radius:999px;padding:2px 12px}
+.wp-g.four{background:#ffe3b8}
+.wp-msgs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.wp-msgs li{border-radius:12px;padding:8px 10px;line-height:1.5}
+.wp-msgs .ok{background:#e3f4e6;color:#1d5a2a}.wp-msgs .tip{background:#fff6dc;color:#5a4410}.wp-msgs .bad{background:#fde4e1;color:#8a1f12}
+.wp-list{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:2px;font-size:.92rem}
+.wp-list li{padding:6px 0;border-bottom:1px solid var(--line)}
+.wp-list li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+.wp-list li{display:list-item}
+.wp-list li > *{vertical-align:top}
+.wp-t{display:inline-flex;flex-direction:column;width:calc(100% - 50px)}
+.wp-t small{color:var(--muted);font-size:.78rem}
+.wp-t small.miss{color:#a33}
+.wp-rm{font:inherit;border:0;background:none;color:var(--muted);cursor:pointer;padding:2px 6px;border-radius:8px;float:right}
+.wp-rm:hover{background:var(--chip);color:#a33}
+.wp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.wp-acts .btn-main:disabled{opacity:.45;cursor:not-allowed}
+.wp-warn{margin:0;font-size:.9rem;background:#fff6dc;border-radius:12px;padding:8px 10px}
+
 .chip-reset{flex:none;white-space:nowrap;font:inherit;font-size:.88rem;border:1.5px dashed var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 12px;cursor:pointer}
 .chip-reset:hover{border-color:var(--accent);color:var(--accent)}
 .chip i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.25)}
@@ -352,7 +389,7 @@ tr.clk:hover td{background:var(--accent-soft)}
   <details class="tablebox" id="tbl">
     <summary><h3 id="tblTitle">全部開缺科別</h3><span class="tog"><span class="tog-open">展開名額表</span><span class="tog-close">收合</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
     <div class="scroll"><table>
-      <thead><tr><th>群別</th><th>科別</th><th>學校</th><th>地區</th><th class="n" id="thDist" hidden>離家直線</th><th class="n">名額</th><th>備註</th></tr></thead>
+      <thead><tr><th>群別</th><th>科別</th><th>學校</th><th>地區</th><th class="n" id="thDist" hidden>離家直線</th><th class="n">名額</th><th>備註</th><th>志願</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table></div>
   </details>
@@ -421,6 +458,13 @@ tr.clk:hover td{background:var(--accent-soft)}
       <p class="note" id="repNote">如果郵件程式沒有開啟，請按「複製回報內容」，再寄到 <b class="mail" id="repMail">huangyuwen0604@gmail.com</b> <button class="btn mini-btn" type="button" id="mailCopy">複製信箱</button></p>
     </form>
   </section>
+
+  <button class="wish-fab" id="wishFab" type="button" hidden>★ 我的志願 <b id="wishN">0</b></button>
+  <div class="wish-panel" id="wishPanel" role="dialog" aria-modal="false" aria-labelledby="wishTitle" hidden>
+    <div class="wp-head"><h3 id="wishTitle">我的志願清單</h3><button class="rbtn wp-x" id="wishClose" type="button" aria-label="關閉">✕</button></div>
+    <div class="wp-body" id="wishBody"></div>
+    <div class="wp-foot" id="wishFoot"></div>
+  </div>
 
   <footer class="foot">
     <span>115學年新竹區適性安置高級中等學校地圖</span>
@@ -1191,14 +1235,14 @@ function renderTable(){
   const t=state.school?state.school:state.cat?CAT[state.cat].name:state.verb!==null?`喜歡「${VERBS[state.verb].v}」`:state.q?`搜尋「${state.q}」`:"全部開缺科別";
   const sum=rows.reduce((a,r)=>a+r.n,0);
   document.getElementById("tblTitle").textContent=`${t}｜${rows.length} 個科別、${sum} 個名額`;
-  document.getElementById("tbody").innerHTML=rows.map(r=>`<tr class="clk" data-s="${r.s}"><td><span class="gdot" style="background:${CAT[r.cat].c}"></span>${CAT[r.cat].name}</td><td>${r.d}</td><td><a class="link" href="${siteOf(r.s)}" target="_blank" rel="noopener" title="${SITES[r.s]?"前往學校官網":"搜尋學校官網"}">${r.s}</a></td><td>${BYNAME[r.s].town}</td>${home?`<td class="n">${fmtKm(km(BYNAME[r.s]))}</td>`:""}<td class="n">${r.n}</td><td>${[r.note,CHANYE.has(r.d)?`<span class="cy" title="${CHANYE_TIP}">產特</span>`:""].filter(Boolean).join(" ")}</td></tr>`).join("")||`<tr><td colspan="7">沒有符合的科別，換個群別試試。</td></tr>`;
-  document.querySelectorAll("#tbody tr.clk").forEach(tr=>tr.onclick=e=>{if(e.target.closest("a"))return;selectSchool(tr.dataset.s);document.querySelector(".mapbox").scrollIntoView({behavior:"smooth",block:"start"})});
+  document.getElementById("tbody").innerHTML=rows.map(r=>`<tr class="clk" data-s="${r.s}"><td><span class="gdot" style="background:${CAT[r.cat].c}"></span>${CAT[r.cat].name}</td><td>${r.d}</td><td><a class="link" href="${siteOf(r.s)}" target="_blank" rel="noopener" title="${SITES[r.s]?"前往學校官網":"搜尋學校官網"}">${r.s}</a></td><td>${BYNAME[r.s].town}</td>${home?`<td class="n">${fmtKm(km(BYNAME[r.s]))}</td>`:""}<td class="n">${r.n}</td><td>${[r.note,CHANYE.has(r.d)?`<span class="cy" title="${CHANYE_TIP}">產特</span>`:""].filter(Boolean).join(" ")}</td><td>${wishBtn(r,true)}</td></tr>`).join("")||`<tr><td colspan="8">沒有符合的科別，換個群別試試。</td></tr>`;
+  document.querySelectorAll("#tbody tr.clk").forEach(tr=>tr.onclick=e=>{if(e.target.closest("a,button"))return;selectSchool(tr.dataset.s);document.querySelector(".mapbox").scrollIntoView({behavior:"smooth",block:"start"})});
 }
 
 /* 說明卡 */
 const panel=document.getElementById("panel");
 const gmap=n=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n.replace(/^(國立|私立|市立|縣立)/,"新竹 "))}`;
-function deptRows(rows,max){return `<div class="dept">${rows.map(r=>`<span class="dot" style="background:${CAT[r.cat].c}"></span><span>${r.d}${cyTag(r.d)}${r.note?` <small>（${r.note}）</small>`:""}<br><button type="button" class="to-cat" data-cat="${r.cat}">${CAT[r.cat].name}｜認識這一群 →</button></span><b>${r.n} 名</b><div class="bar"><span style="width:${r.n/max*100}%;background:${CAT[r.cat].c}"></span></div>`).join("")}</div>`}
+function deptRows(rows,max){return `<div class="dept">${rows.map(r=>`<span class="dot" style="background:${CAT[r.cat].c}"></span><span>${r.d}${cyTag(r.d)}${r.note?` <small>（${r.note}）</small>`:""}<br><span class="dept-acts"><button type="button" class="to-cat" data-cat="${r.cat}">${CAT[r.cat].name}｜認識這一群 →</button>${wishBtn(r)}</span></span><b>${r.n} 名</b><div class="bar"><span style="width:${r.n/max*100}%;background:${CAT[r.cat].c}"></span></div>`).join("")}</div>`}
 function schoolList(list,val){return `<div class="list">${byDist(list).map(([s,v])=>`<button class="row-btn" type="button" data-s="${s}"><span>${s}</span><span>${val(v)}${home?`・${fmtKm(km(BYNAME[s]))}`:""}</span></button>`).join("")}</div>`}
 function bindList(){panel.querySelectorAll(".row-btn").forEach(b=>b.onclick=()=>selectSchool(b.dataset.s))}
 
@@ -1269,6 +1313,7 @@ function renderPanel(act){
     <p class="note" style="color:var(--fg)">每個圓圈是一所學校，中間是學校簡稱，圓圈越大代表安置名額越多，外圈顏色是各群所占比例。選群別後，沒有開這一群的學校會變灰。</p>
     <div class="dept">${[...CATS].sort((a,b)=>b.total-a.total).map(c=>`<span class="dot" style="background:${c.c}"></span><span>${c.name}</span><b>${c.total}</b><div class="bar"><span style="width:${c.total/max*100}%;background:${c.c}"></span></div>`).join("")}</div>
     <p class="note">標示「限男生／限女生」的科別只安置該性別學生。</p>
+    <p class="note" style="color:var(--fg)">看到有興趣的科別，在學校卡片或名額表按「☆ 加入志願」存起來，最後可以一鍵帶到勝利國中志願選填模擬系統。</p>
     ${homeSummary()}`;
   bindList();
 }
@@ -1323,8 +1368,98 @@ if(GOATCOUNTER_CODE&&/^https?:$/.test(location.protocol)){
 /* 統計 */
 
 // 只有存過住址時，才恢復上次的「我家」位置
+
+/* ===== 我的志願清單：存在這台裝置，可一鍵帶到勝利國中志願選填模擬系統（同一網域，共用瀏覽器暫存） ===== */
+var SIM_URL="https://happy-teacher.github.io/SLJH115-3/",SIM_KEY="vsm_sim_data_115_final",SIM_ORIGIN="https://happy-teacher.github.io";
+// 選填系統各職群可選的志願數（含實用技能學程），用來判斷第 4 職群與切結書規則
+var SIM_COUNTS={"化工群":2,"外語群":5,"食品群":1,"家政群":7,"動力機械群":2,"商業群":3,"商業與管理群":13,"設計群":8,"農業群":2,"電機與電子群":14,"學術群":20,"機械群":6,"餐旅群":7};
+var SIM_CLS={"化工群":"bg-chem","外語群":"bg-service","食品群":"bg-food","家政群":"bg-home","動力機械群":"bg-power","商業群":"bg-business","商業與管理群":"bg-business","設計群":"bg-design","農業群":"bg-agri","電機與電子群":"bg-electro","學術群":"bg-academic","機械群":"bg-machine","餐旅群":"bg-hosp"};
+// 地圖與選填系統寫法不同、或選填系統沒有的科別
+var SIM_D={"家政群|私立義民高中|幼兒保育科":"幼兒保育科"};
+var SIM_MISSING=new Set(["電機與電子群|國立關西高中|電機科"]);
+const wid=r=>`${r.g}|${r.s}|${r.d}`;
+const simD=r=>SIM_D[wid(r)]||(r.d+(r.note?` (${r.note})`:""));
+var wish=[];try{const w=JSON.parse(localStorage.getItem("isle-wish"));if(Array.isArray(w))wish=w.filter(id=>ROWS.some(r=>wid(r)===id))}catch(e){}
+const saveWish=()=>{try{localStorage.setItem("isle-wish",JSON.stringify(wish))}catch(e){}};
+const isWished=r=>wish.includes(wid(r));
+function wishBtn(r,small){const on=isWished(r);
+  return `<button type="button" class="wbtn${small?" sm":""}" data-wid="${wid(r)}" aria-pressed="${on}" title="${on?"從志願清單移除":"加入志願清單"}">${on?"★":"☆"}${small?"":on?" 已加入":" 加入志願"}</button>`}
+function toggleWish(id){const i=wish.indexOf(id);if(i>=0)wish.splice(i,1);else wish.push(id);saveWish();
+  document.querySelectorAll(`.wbtn[data-wid="${CSS.escape(id)}"]`).forEach(b=>{const r=ROWS.find(x=>wid(x)===id);b.outerHTML=wishBtn(r,b.classList.contains("sm"))});
+  renderWish()}
+document.addEventListener("click",e=>{const b=e.target.closest(".wbtn");if(b){e.preventDefault();toggleWish(b.dataset.wid)}});
+
+// 依選填規則檢查：職群順序依第一次加入的先後
+function wishPlan(){
+  const items=wish.map(id=>ROWS.find(r=>wid(r)===id)).filter(Boolean);
+  const groups=[];items.forEach(r=>{if(!groups.includes(r.g))groups.push(r.g)});
+  const top3=groups.slice(0,3).reduce((a,g)=>a+(SIM_COUNTS[g]||0),0);
+  const fourthOK=groups.length===4&&top3<10;
+  const fourth=groups.length===4?groups[3]:null;
+  const total=groups.reduce((a,g)=>a+(SIM_COUNTS[g]||0),0);
+  const need=Math.min(15,total);
+  // 依職群排在一起，前三志願自然同職群
+  const ordered=groups.flatMap(g=>items.filter(r=>r.g===g));
+  const msgs=[];let ok=true;
+  if(groups.length>4||(groups.length===4&&!fourthOK)){ok=false;
+    msgs.push(["bad",groups.length>4?`目前有 ${groups.length} 個職群，最多只能選 3 個（符合條件才可加選第 4 個）。請移除部分職群的志願。`
+      :`前 3 個職群共有 ${top3} 個志願（10 個以上），不能加選第 4 職群「${fourth}」。請移除這一群的志願。`])}
+  else if(groups.length===4)msgs.push(["ok",`前 3 個職群共 ${top3} 個志願（少於 10 個），可加選第 4 職群「${fourth}」，它的志願會排在最後。`]);
+  else if(groups.length===3&&top3<10)msgs.push(["tip",`這 3 個職群共 ${top3} 個志願（少於 10 個），可以再加選第 4 個職群。`]);
+  if(groups.length>=3&&groups.length<=4&&total>=10&&total<15&&ok)msgs.push(["tip",`選的職群共 ${total} 個志願，不足 15 個，依新竹縣規定須填寫切結書。`]);
+  if(groups.length&&ok)msgs.push(wish.length>=need?["ok",`已存 ${wish.length} 個志願，達到選填至少 ${need} 個的要求。`]
+    :["tip",`選填時至少要填 ${need} 個志願（選的職群共 ${total} 個${total<15?"，要全部填入":""}），目前存了 ${wish.length} 個，可以在選填系統再補齊。`]);
+  // 前 3 志願原則上同一職群（該職群只有 1 個志願時，第 2、3 志願要同群；只有 2 個時，前 2 志願要填滿）
+  if(groups.length&&ok){const g1=groups[0],c1=items.filter(r=>r.g===g1).length,o1=SIM_COUNTS[g1]||0;
+    if(o1>=3&&c1<3)msgs.push(["tip",`前 3 個志願要同一職群：第一個職群「${g1}」至少要存 3 個志願，目前 ${c1} 個。`]);
+    else if(o1===2&&c1<2)msgs.push(["tip",`「${g1}」只有 2 個志願，前 2 個志願要把它們都填上，目前存了 ${c1} 個。`]);
+    else if(o1===1&&groups[1]&&items.filter(r=>r.g===groups[1]).length<2)msgs.push(["tip",`「${g1}」只有 1 個志願，第 2、3 志願要同一職群：「${groups[1]}」至少要存 2 個志願。`]);}
+  const missing=ordered.filter(r=>SIM_MISSING.has(wid(r)));
+  if(missing.length)msgs.push(["tip",`${missing.map(r=>r.s.replace(/^(國立|私立|市立|縣立)/,"")+r.d).join("、")} 不在選填系統的名單中，不會帶入。`]);
+  return{items,ordered,groups,fourth:groups.length===4&&fourthOK?fourth:null,ok,msgs,need,total}}
+
+const wishPanel=document.getElementById("wishPanel"),wishFab=document.getElementById("wishFab");
+let wishConfirm=false;
+function renderWish(){
+  document.getElementById("wishN").textContent=wish.length;wishFab.hidden=wish.length===0&&wishPanel.hidden;
+  if(wishPanel.hidden)return;
+  const pl=wishPlan();
+  const body=document.getElementById("wishBody"),foot=document.getElementById("wishFoot");
+  if(!wish.length){body.innerHTML=`<p class="note" style="color:var(--fg)">還沒有志願。打開學校卡片，或展開名額表，在有興趣的科別按「☆ 加入志願」。</p>`;foot.innerHTML="";return}
+  body.innerHTML=`<div class="wp-groups">${pl.groups.map((g,i)=>`<span class="wp-g${pl.fourth===g?" four":""}">${i+1}. ${g}${pl.fourth===g?"（第4職群）":""}</span>`).join("")}</div>
+    <ul class="wp-msgs">${pl.msgs.map(([k,t])=>`<li class="${k}">${k==="bad"?"✕":k==="ok"?"✓":"！"} ${t}</li>`).join("")}</ul>
+    <ol class="wp-list">${pl.ordered.map(r=>`<li><span class="gdot" style="background:${CAT[r.cat].c}"></span><span class="wp-t"><b>${r.s.replace(/^(國立|私立|市立|縣立)/,"")}</b> ${r.d}${r.note?`<small>（${r.note}）</small>`:""}${SIM_MISSING.has(wid(r))?`<small class="miss">不會帶入</small>`:""}<small>${r.g}・${r.n} 名</small></span><button type="button" class="wp-rm" data-rm="${wid(r)}" aria-label="移除">✕</button></li>`).join("")}</ol>
+    <p class="note">志願依職群排列，帶到選填系統後可以再拖曳調整順序。選填系統另有實用技能學程的科別，地圖上沒有列出。</p>`;
+  body.querySelectorAll(".wp-rm").forEach(b=>b.onclick=()=>toggleWish(b.dataset.rm));
+  if(wishConfirm){foot.innerHTML=`<p class="wp-warn">選填系統裡已經有填寫中的志願。帶入後會<b>取代原本的志願與職群</b>，學生和家長姓名會保留。</p>
+      <div class="wp-acts"><button class="btn btn-main" type="button" id="wishGo2">取代並前往選填</button><button class="btn" type="button" id="wishCancel">取消</button></div>`;
+    document.getElementById("wishGo2").onclick=()=>sendToSim(true);document.getElementById("wishCancel").onclick=()=>{wishConfirm=false;renderWish()};return}
+  foot.innerHTML=`<div class="wp-acts"><button class="btn btn-main" type="button" id="wishGo"${pl.ok?"":" disabled"}>帶到選填系統 →</button><button class="btn" type="button" id="wishCopy">複製清單</button><button class="btn" type="button" id="wishClear">清空</button></div>
+    <p class="note" id="wishNote">${pl.ok?"會開啟勝利國中志願選填模擬系統，並帶入上面的職群與志願。":"請先依上方提示調整職群，才能帶入選填系統。"}</p>`;
+  document.getElementById("wishGo").onclick=()=>sendToSim(false);
+  document.getElementById("wishCopy").onclick=async e=>{const txt=pl.ordered.map((r,i)=>`${i+1}. ${r.g}｜${r.s} ${r.d}${r.note?`（${r.note}）`:""}`).join("\n");
+    try{await navigator.clipboard.writeText("我的志願清單\n"+txt);e.target.textContent="已複製"}catch(err){document.getElementById("wishNote").textContent="無法複製，請直接截圖這個清單。"}};
+  const clr=document.getElementById("wishClear");clr.onclick=()=>{if(clr.dataset.sure){wish=[];saveWish();document.querySelectorAll(".wbtn").forEach(b=>{const r=ROWS.find(x=>wid(x)===b.dataset.wid);b.outerHTML=wishBtn(r,b.classList.contains("sm"))});renderWish()}
+    else{clr.dataset.sure=1;clr.textContent="確定清空？再按一次"}};
+}
+function sendToSim(force){
+  const note=document.getElementById("wishNote");
+  if(location.origin!==SIM_ORIGIN){if(note)note.textContent="這個功能要在正式網站（happy-teacher.github.io）上使用，才能把志願帶進選填系統。預覽頁可以先用「複製清單」。";return}
+  const pl=wishPlan();if(!pl.ok)return;
+  let old=null;try{old=JSON.parse(localStorage.getItem(SIM_KEY))}catch(e){}
+  if(!force&&old&&Array.isArray(old.wishes)&&old.wishes.length){wishConfirm=true;renderWish();return}
+  const items=pl.ordered.filter(r=>!SIM_MISSING.has(wid(r)));
+  const data={student:(old&&old.student)||"",parent:(old&&old.parent)||"",clusters:pl.groups,
+    wishes:items.map(r=>{const d=simD(r);return{uid:`${r.g}-${r.s}-${d}`,s:r.s,d,c:r.g,cls:SIM_CLS[r.g]||"",is4:r.g===pl.fourth}}),fourth:pl.fourth};
+  try{localStorage.setItem(SIM_KEY,JSON.stringify(data))}catch(e){if(note)note.textContent="瀏覽器不允許儲存資料，請改用「複製清單」。";return}
+  wishConfirm=false;location.href=SIM_URL}
+function openWish(on){wishPanel.hidden=!on;wishConfirm=false;renderWish();if(on)document.getElementById("wishClose").focus();else wishFab.focus()}
+wishFab.onclick=()=>openWish(wishPanel.hidden);
+document.getElementById("wishClose").onclick=()=>openWish(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!wishPanel.hidden)openWish(false)});
+
 home=(store.get("isle-addr")||"").trim()?store.get("isle-home"):null;if(!home)store.set("isle-home",null);if(home&&home.town)townSel.value=home.town;
-drawHome();scaleNodes();render();
+drawHome();scaleNodes();render();renderWish();
 setTimeout(()=>{const h=document.getElementById("hint");h.style.opacity=0;setTimeout(()=>h.hidden=true,700)},7000);
 </script>
 </body>
