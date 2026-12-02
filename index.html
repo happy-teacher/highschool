@@ -208,6 +208,11 @@ body.lock{overflow:hidden}
 .eyebrow{font-size:.8rem;letter-spacing:.08em;color:var(--muted)}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:.8rem;border-radius:8px;padding:2px 9px;background:var(--accent-soft);color:var(--fg)}
+.dtag{font:inherit;font-size:.86rem;padding:5px 11px;border:1.5px solid transparent;cursor:pointer;min-height:32px}
+.dtag:hover{border-color:var(--c)}
+.dtag[aria-pressed="true"]{background:var(--c);color:#fff;border-color:var(--c)}
+.dtag[aria-pressed="true"] .cy{background:#fff;color:var(--c)}
+.dtag-hint{margin:-2px 0 6px;font-size:.82rem}
 .tag.warn{background:color-mix(in srgb,#e0582c 20%,var(--surface))}
 .dept{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:.92rem}
 .dept .dot{width:10px;height:10px;border-radius:3px}
@@ -1057,9 +1062,11 @@ function drawHomeLines(act){
 }
 
 /* 狀態與篩選 */
-const state={cat:null,q:"",school:null,verb:null};
+const state={cat:null,q:"",school:null,verb:null,dept:null};
+const deptOn=()=>state.cat&&state.dept&&state.dept.cat===state.cat?state.dept.d:null;
 function matchRow(r){
   if(state.cat&&r.cat!==state.cat)return false;
+  if(deptOn()&&r.d!==deptOn())return false;
   if(state.verb!==null&&!VERBS[state.verb].cats.includes(r.cat))return false;
   if(state.q){const q=state.q;const s=BYNAME[r.s];
     return (r.s+r.d+r.g+CAT[r.cat].name+s.town+(r.note||"")).includes(q)}
@@ -1222,7 +1229,7 @@ function renderChips(){verbsEl.querySelectorAll(".verb").forEach(b=>b.setAttribu
 function renderTable(){
   let rows=ROWS.filter(matchRow);if(state.school)rows=rows.filter(r=>r.s===state.school);
   if(home)rows=[...rows].sort((a,b)=>km(BYNAME[a.s])-km(BYNAME[b.s]));
-  const t=state.school?state.school:state.cat?CAT[state.cat].name:state.verb!==null?`喜歡「${VERBS[state.verb].v}」`:state.q?`搜尋「${state.q}」`:"全部開缺科別";
+  const t=state.school?state.school:state.cat?CAT[state.cat].name+(deptOn()?`・${deptOn()}`:""):state.verb!==null?`喜歡「${VERBS[state.verb].v}」`:state.q?`搜尋「${state.q}」`:"全部開缺科別";
   const sum=rows.reduce((a,r)=>a+r.n,0);
   document.getElementById("tblTitle").textContent=`${t}｜${rows.length} 個科別、${sum} 個名額`;
   document.getElementById("tbody").innerHTML=rows.map(r=>`<tr class="clk" data-s="${r.s}"><td><span class="gdot" style="background:${CAT[r.cat].c}"></span>${CAT[r.cat].name}</td><td>${r.d}</td><td><a class="link" href="${siteOf(r.s)}" target="_blank" rel="noopener" title="${SITES[r.s]?"前往學校官網":"搜尋學校官網"}">${r.s}</a></td><td>${BYNAME[r.s].town}</td>${home?`<td class="n">${fmtKm(km(BYNAME[r.s]))}</td>`:""}<td class="n">${r.n}</td><td>${[r.note,CHANYE.has(r.d)?`<span class="cy" title="${CHANYE_TIP}">產特</span>`:""].filter(Boolean).join(" ")}</td><td>${wishBtn(r,true)}</td></tr>`).join("")||`<tr><td colspan="8">沒有符合的科別，換個群別試試。</td></tr>`;
@@ -1265,7 +1272,8 @@ function renderPanel(act){
     return}
   if(state.cat){const c=CAT[state.cat],gd=GUIDE[state.cat];
     const rows=ROWS.filter(matchRow);const per={};rows.forEach(r=>per[r.s]=(per[r.s]||0)+r.n);
-    const depts=[...new Set(rows.map(r=>r.d))];const cp=COMPARE[state.cat];
+    const allRows=ROWS.filter(r=>r.cat===state.cat),dSel=deptOn();
+    const depts=[...new Set(allRows.map(r=>r.d))];const cp=COMPARE[state.cat];
     panel.innerHTML=`<div class="eyebrow">${gd.type}</div><h2 style="color:${c.c}">${c.name}</h2>
       <p class="g-tag">${gd.tag}</p>
       <div class="g-keys">${gd.keys.map(k=>`<span style="--c:${c.c}">${k}</span>`).join("")}</div>
@@ -1275,15 +1283,17 @@ function renderPanel(act){
       <div class="g-tip">💡 ${gd.tip}</div>
       ${cp?`<div class="g-cmp"><b>看似相近，其實不同</b>${cp.with?`<div class="cmp-row"><span style="--c:${c.c}">${c.name}</span><em>${cp.me}</em></div><div class="cmp-ne">≠</div><div class="cmp-row"><button type="button" class="cmp-go" data-cat="${cp.with}" style="--c:${CAT[cp.with].c}">${CAT[cp.with].name} →</button><em>${cp.other}</em></div>`:""}${cp.ask?`<p>追問：${cp.ask}</p>`:""}</div>`:""}
       <div class="eyebrow" style="margin-top:4px">新竹區這一群開的科別</div>
-      <div class="meta">${depts.map(d=>`<span class="tag">${d}${cyTag(d)}${rows.some(r=>r.d===d&&r.note==="實用技能學程")?"（實用技能學程）":""}</span>`).join("")}</div>
+      <p class="note dtag-hint">點科別，看哪些學校有開缺</p>
+      <div class="meta dtags" id="dtags">${depts.length>1?`<button type="button" class="tag dtag" data-d="" aria-pressed="${!dSel}" style="--c:${c.c}">全部</button>`:""}${depts.map(d=>`<button type="button" class="tag dtag" data-d="${d}" aria-pressed="${dSel===d}" style="--c:${c.c}">${d}${cyTag(d)}${allRows.some(r=>r.d===d&&r.note==="實用技能學程")?"（實用技能學程）":""}</button>`).join("")}</div>
       ${depts.some(d=>CHANYE.has(d))?`<p class="note">「產特」＝${CHANYE_TIP}</p>`:""}
-      ${rows.some(r=>r.note==="實用技能學程")?`<p class="note">${SY_TIP}</p>`:""}
-      <div class="eyebrow">開設的學校（點了看位置）</div>
+      ${allRows.some(r=>r.note==="實用技能學程")?`<p class="note">${SY_TIP}</p>`:""}
+      <div class="eyebrow" id="dSchools">${dSel?`開設「${dSel}」的學校（${Object.keys(per).length} 所，點了看位置）`:"開設的學校（點了看位置）"}</div>
       ${schoolList(Object.entries(per).sort((a,b)=>b[1]-a[1]),v=>v+" 名")}
       ${gd.own?`<p class="note">此群別的介紹為本站補充整理。</p>`:""}`;
     panel.querySelectorAll("[data-gt]").forEach(t=>t.onclick=()=>{panel.querySelectorAll("[data-gt]").forEach(x=>x.setAttribute("aria-selected",x===t));
       document.getElementById("gList").innerHTML=gd[t.dataset.gt].map(x=>`<li>${x}</li>`).join("")});
     panel.querySelectorAll(".cmp-go").forEach(x=>x.onclick=()=>{state.cat=x.dataset.cat;state.school=null;render()});
+    panel.querySelectorAll(".dtag").forEach(x=>x.onclick=()=>{const d=x.dataset.d;state.dept=d&&dSel!==d?{cat:state.cat,d}:null;render();const h=document.getElementById("dSchools");if(h)h.scrollIntoView({behavior:"smooth",block:"nearest"})});
     bindList();return}
   if(state.verb!==null){const vb_=VERBS[state.verb];
     const rows=ROWS.filter(matchRow);const per={};rows.forEach(r=>per[r.s]=(per[r.s]||0)+r.n);
@@ -1321,7 +1331,7 @@ function showBoat(){state.school=null;panel.innerHTML=`<div class="eyebrow">你�
 
 /* 搜尋 */
 {const rb=document.createElement("button");rb.type="button";rb.id="reset";rb.className="chip-reset";rb.textContent="↺ 顯示全部";document.getElementById("chips").appendChild(rb)}
-document.getElementById("reset").onclick=()=>{state.cat=null;state.q="";state.verb=null;state.school=null;setView("all");render()};
+document.getElementById("reset").onclick=()=>{state.dept=null;state.cat=null;state.q="";state.verb=null;state.school=null;setView("all");render()};
 svg.addEventListener("click",e=>{if(dragGuard())return;if(pinMode){placePin(e);return}if(state.school){state.school=null;render()}});
 
 /* ===== 錯誤回報：組成 Email，郵件程式開不了時可複製 ===== */
