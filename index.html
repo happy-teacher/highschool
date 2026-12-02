@@ -1417,7 +1417,7 @@ function renderWish(){
   body.innerHTML=`<div class="wp-groups">${pl.groups.map((g,i)=>`<span class="wp-g${pl.fourth===g?" four":""}">${i+1}. ${g}${pl.fourth===g?"（第4職群）":""}</span>`).join("")}</div>
     <ul class="wp-msgs">${pl.msgs.map(([k,t])=>`<li class="${k}">${k==="bad"?"✕":k==="ok"?"✓":"！"} ${t}</li>`).join("")}</ul>
     <ol class="wp-list">${pl.ordered.map(r=>`<li><span class="gdot" style="background:${CAT[r.cat].c}"></span><span class="wp-t"><b>${r.s.replace(/^(國立|私立|市立|縣立)/,"")}</b> ${r.d}${r.note?`<small>（${r.note}）</small>`:""}${SIM_MISSING.has(wid(r))?`<small class="miss">不會帶入</small>`:""}<small>${r.g}・${r.n} 名</small></span><button type="button" class="wp-rm" data-rm="${wid(r)}" aria-label="移除">✕</button></li>`).join("")}</ol>
-    <p class="note">志願依職群排列，帶到選填系統後可以再拖曳調整順序。選填系統另有實用技能學程的科別，地圖上沒有列出。</p>`;
+    <p class="note">志願依職群排列，帶到選填系統後可以再拖曳調整順序。</p>`;
   body.querySelectorAll(".wp-rm").forEach(b=>b.onclick=()=>toggleWish(b.dataset.rm));
   if(wishConfirm){foot.innerHTML=`<p class="wp-warn">選填系統裡已經有填寫中的志願。帶入後會<b>取代原本的志願與職群</b>，學生和家長姓名會保留。</p>
       <div class="wp-acts"><button class="btn btn-main" type="button" id="wishGo2">取代並前往選填</button><button class="btn" type="button" id="wishCancel">取消</button></div>`;
