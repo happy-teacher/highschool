@@ -393,7 +393,7 @@ tr.clk:hover td{background:var(--accent-soft)}
       <tbody id="tbody"></tbody>
     </table></div>
   </details>
-  <p class="note src-note">群科介紹整理自「116學年度身心障礙學生適性輔導安置宣導說明會—技術型高級中等學校群科介紹」簡報（國立北斗家商，資料基準115學年度）；普通科、綜合高中為本站補充。<br>資料來源：115學年度適性輔導安置簡章「安置高級中等學校」新竹區名額表（含實用技能學程）。地圖上的學校位置為示意，實際校址請以各校官網或 Google 地圖為準。</p>
+  <p class="note src-note">群科介紹整理自「116學年度身心障礙學生適性輔導安置宣導說明會—技術型高級中等學校群科介紹」簡報（國立北斗家商，資料基準115學年度）；普通科、綜合高中、商業群（實用技能學程）為本站補充。<br>資料來源：115學年度適性輔導安置簡章「安置高級中等學校」新竹區名額表（含實用技能學程）。地圖上的學校位置為示意，實際校址請以各校官網或 Google 地圖為準。</p>
 
 
   <section class="report" id="report" aria-labelledby="repTitle">
@@ -547,6 +547,7 @@ const CATS=[
  {id:"auto",name:"動力機械群",c:"#a0522d",about:"汽車科，學引擎、底盤與車輛檢修。"},
  {id:"chem",name:"化工群",c:"#12a39a",about:"化工科，學化學實驗與工廠製程操作。"},
  {id:"biz",name:"商業與管理群",c:"#2e9e4f",about:"資料處理、商業經營、國貿、電商，學會計、電腦與行銷。"},
+ {id:"bizs",name:"商業群",c:"#0e7490",about:"實用技能學程：商用資訊科、銷售事務科，學電腦文書與門市銷售實務。"},
  {id:"lang",name:"外語群",c:"#e0582c",about:"應用英語、應用日語，重視聽說讀寫與商務溝通。"},
  {id:"home",name:"家政群",c:"#b94fc4",about:"時尚造型、幼保、照顧服務、家政，重視服務與照顧技能。"},
  {id:"hosp",name:"餐旅群",c:"#d13b3b",about:"餐飲管理科，學中西餐、烘焙與餐廳服務。"},
@@ -596,6 +597,11 @@ const GUIDE={
   skills:["企劃與銷售","記帳與報表核對","資料整理與數位營運","訂單、物流與商務文件"],
   path:["商管、會計、資管、物流系","行政／會計／國貿助理","電商、門市與行銷營運","物流、船務與不動產事務"],
   tip:"國際貿易科重視貿易實務，應用英語科重視語言專業，兩者不可混為一談。"},
+ bizs:{type:"實用技能學程",tag:"實作為主的商業類科，學電腦文書處理與門市銷售",keys:["實作","電腦文書","門市"],fit:"喜歡用電腦整理資料，或喜歡接待顧客，想多一點實作、少一點學科的孩子。",
+  learn:["商用資訊科：電腦文書、試算表與資料登打整理","銷售事務科：門市服務、商品陳列、收銀與銷售","共同科目與職場實作"],
+  skills:["電腦文書與資料處理","顧客應對與門市服務","商品管理與銷售實務"],
+  path:["行政助理、資料登打等文書工作","門市、零售與銷售服務","繼續升學四技二專","考取相關技術士證照"],
+  tip:"商業群是實用技能學程，和「商業與管理群」的正規科別是不同職群，選填時要分開看。",own:true},
  lang:{type:"商業類",tag:"把語言能力結合商務、服務與跨文化溝通",keys:["語言","文化","溝通"],fit:"願意長期練習口語、閱讀與表達，而不只追求考高分。",
   learn:["英／日聽說讀寫","商務書信與簡報","跨文化溝通","觀光與國際服務情境"],
   skills:["口語接待與表達","閱讀與商務文書","跨文化協作","數位工具與資訊整理"],
@@ -638,7 +644,7 @@ const VERBS=[
  {v:"維修",cats:["auto","ee"],q:"喜歡拆開來看，找出哪裡壞掉並修好"},
  {v:"分析",cats:["chem","food","biz"],q:"喜歡數據、實驗、整理資料"},
  {v:"照顧",cats:["home","agri"],q:"喜歡照顧人、動物或植物"},
- {v:"服務",cats:["hosp","biz","home"],q:"喜歡接待客人，幫別人解決需要"},
+ {v:"服務",cats:["hosp","biz","bizs","home"],q:"喜歡接待客人，幫別人解決需要"},
  {v:"溝通",cats:["lang","biz","hosp"],q:"喜歡說話、表達，和不同的人交流"},
  {v:"表演",cats:["home","des"],q:"喜歡在人前呈現、做造型或影音作品"},
  {v:"讀書",cats:["gen","comp"],q:"喜歡讀書學學科知識，或還想多試探再決定"}
@@ -648,7 +654,7 @@ const CHANYE=new Set(["板金科","照顧服務科","園藝科","畜產保健科
 const CHANYE_TIP="產業特殊需求類科：國教署依技術傳承、人力需求、投資成本與產業發展指定的科別。";
 const cyTag=d=>CHANYE.has(d)?` <span class="cy" title="${CHANYE_TIP}">產特</span>`:"";
 
-const catOf=(g,d)=>g==="學術群"?(d==="綜合高中"?"comp":"gen"):g==="商業群"?"biz":CATS.find(c=>c.name===g).id;
+const catOf=(g,d)=>g==="學術群"?(d==="綜合高中"?"comp":"gen"):CATS.find(c=>c.name===g).id;
 const SY_TIP="實用技能學程：以實作技能為主、學科比重較低的技術型高中課程，修畢同樣取得高中職畢業證書。";
 const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
 
@@ -1219,7 +1225,7 @@ function renderTable(){
   const t=state.school?state.school:state.cat?CAT[state.cat].name:state.verb!==null?`喜歡「${VERBS[state.verb].v}」`:state.q?`搜尋「${state.q}」`:"全部開缺科別";
   const sum=rows.reduce((a,r)=>a+r.n,0);
   document.getElementById("tblTitle").textContent=`${t}｜${rows.length} 個科別、${sum} 個名額`;
-  document.getElementById("tbody").innerHTML=rows.map(r=>`<tr class="clk" data-s="${r.s}"><td><span class="gdot" style="background:${CAT[r.cat].c}"></span>${r.g==="商業群"?r.g:CAT[r.cat].name}</td><td>${r.d}</td><td><a class="link" href="${siteOf(r.s)}" target="_blank" rel="noopener" title="${SITES[r.s]?"前往學校官網":"搜尋學校官網"}">${r.s}</a></td><td>${BYNAME[r.s].town}</td>${home?`<td class="n">${fmtKm(km(BYNAME[r.s]))}</td>`:""}<td class="n">${r.n}</td><td>${[r.note,CHANYE.has(r.d)?`<span class="cy" title="${CHANYE_TIP}">產特</span>`:""].filter(Boolean).join(" ")}</td><td>${wishBtn(r,true)}</td></tr>`).join("")||`<tr><td colspan="8">沒有符合的科別，換個群別試試。</td></tr>`;
+  document.getElementById("tbody").innerHTML=rows.map(r=>`<tr class="clk" data-s="${r.s}"><td><span class="gdot" style="background:${CAT[r.cat].c}"></span>${CAT[r.cat].name}</td><td>${r.d}</td><td><a class="link" href="${siteOf(r.s)}" target="_blank" rel="noopener" title="${SITES[r.s]?"前往學校官網":"搜尋學校官網"}">${r.s}</a></td><td>${BYNAME[r.s].town}</td>${home?`<td class="n">${fmtKm(km(BYNAME[r.s]))}</td>`:""}<td class="n">${r.n}</td><td>${[r.note,CHANYE.has(r.d)?`<span class="cy" title="${CHANYE_TIP}">產特</span>`:""].filter(Boolean).join(" ")}</td><td>${wishBtn(r,true)}</td></tr>`).join("")||`<tr><td colspan="8">沒有符合的科別，換個群別試試。</td></tr>`;
   document.querySelectorAll("#tbody tr.clk").forEach(tr=>tr.onclick=e=>{if(e.target.closest("a,button"))return;selectSchool(tr.dataset.s);document.querySelector(".mapbox").scrollIntoView({behavior:"smooth",block:"start"})});
 }
 
@@ -1274,7 +1280,7 @@ function renderPanel(act){
       ${rows.some(r=>r.note==="實用技能學程")?`<p class="note">${SY_TIP}</p>`:""}
       <div class="eyebrow">開設的學校（點了看位置）</div>
       ${schoolList(Object.entries(per).sort((a,b)=>b[1]-a[1]),v=>v+" 名")}
-      ${gd.own?`<p class="note">普通科、綜合高中的介紹為本站補充整理。</p>`:""}`;
+      ${gd.own?`<p class="note">此群別的介紹為本站補充整理。</p>`:""}`;
     panel.querySelectorAll("[data-gt]").forEach(t=>t.onclick=()=>{panel.querySelectorAll("[data-gt]").forEach(x=>x.setAttribute("aria-selected",x===t));
       document.getElementById("gList").innerHTML=gd[t.dataset.gt].map(x=>`<li>${x}</li>`).join("")});
     panel.querySelectorAll(".cmp-go").forEach(x=>x.onclick=()=>{state.cat=x.dataset.cat;state.school=null;render()});
@@ -1358,10 +1364,10 @@ if(GOATCOUNTER_CODE&&/^https?:$/.test(location.protocol)){
 /* ===== 我的志願清單：存在這台裝置，可一鍵帶到勝利國中志願選填模擬系統（同一網域，共用瀏覽器暫存） ===== */
 var SIM_URL="https://happy-teacher.github.io/SLJH115-3/",SIM_KEY="vsm_sim_data_115_final",SIM_ORIGIN="https://happy-teacher.github.io";
 // 選填系統各職群可選的志願數（含實用技能學程），用來判斷第 4 職群與切結書規則
-var SIM_COUNTS={"化工群":2,"外語群":5,"食品群":1,"家政群":7,"動力機械群":2,"商業群":3,"商業與管理群":13,"設計群":8,"農業群":2,"電機與電子群":15,"學術群":20,"機械群":6,"餐旅群":7};
+var SIM_COUNTS={"化工群":2,"外語群":5,"食品群":1,"家政群":7,"動力機械群":2,"商業群":3,"商業與管理群":13,"設計群":8,"農業群":2,"電機與電子群":14,"學術群":20,"機械群":6,"餐旅群":7};
 var SIM_CLS={"化工群":"bg-chem","外語群":"bg-service","食品群":"bg-food","家政群":"bg-home","動力機械群":"bg-power","商業群":"bg-business","商業與管理群":"bg-business","設計群":"bg-design","農業群":"bg-agri","電機與電子群":"bg-electro","學術群":"bg-academic","機械群":"bg-machine","餐旅群":"bg-hosp"};
 // 地圖與選填系統寫法不同、或選填系統沒有的科別
-var SIM_D={"家政群|私立義民高中|幼兒保育科":"幼兒保育科"};
+var SIM_D={};
 var SIM_MISSING=new Set([]);
 const wid=r=>`${r.g}|${r.s}|${r.d}`;
 const simD=r=>SIM_D[wid(r)]||(r.d+(r.note?` (${r.note})`:""));
