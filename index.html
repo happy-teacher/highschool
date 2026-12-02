@@ -393,7 +393,7 @@ tr.clk:hover td{background:var(--accent-soft)}
       <tbody id="tbody"></tbody>
     </table></div>
   </details>
-  <p class="note src-note">群科介紹整理自「116學年度身心障礙學生適性輔導安置宣導說明會—技術型高級中等學校群科介紹」簡報（國立北斗家商，資料基準115學年度）；普通科、綜合高中為本站補充。<br>資料來源：115學年度適性輔導安置簡章「安置高級中等學校」新竹區名額表（3-28～3-29頁）。地圖上的學校位置為示意，實際校址請以各校官網或 Google 地圖為準。</p>
+  <p class="note src-note">群科介紹整理自「116學年度身心障礙學生適性輔導安置宣導說明會—技術型高級中等學校群科介紹」簡報（國立北斗家商，資料基準115學年度）；普通科、綜合高中為本站補充。<br>資料來源：115學年度適性輔導安置簡章「安置高級中等學校」新竹區名額表（含實用技能學程）。地圖上的學校位置為示意，實際校址請以各校官網或 Google 地圖為準。</p>
 
 
   <section class="report" id="report" aria-labelledby="repTitle">
@@ -525,7 +525,17 @@ const RAW=`設計群|室內空間設計科|國立新竹高工|5|
 化工群|化工科|縣立自強高工|5|
 化工群|化工科|國立新竹高工|5|
 農業群|園藝科|國立關西高中|3|
-農業群|畜產保健科|國立關西高中|3|`;
+農業群|畜產保健科|國立關西高中|3|
+機械群|機械加工科|國立新竹高工|3|實用技能學程
+商業群|銷售事務科|國立新竹高商|3|實用技能學程
+商業群|商用資訊科|國立新竹高商|3|實用技能學程
+商業群|商用資訊科|私立義民高中|3|實用技能學程
+設計群|廣告技術科|私立義民高中|3|實用技能學程
+電機與電子群|水電技術科|私立東泰高中|6|實用技能學程
+餐旅群|餐飲技術科|私立東泰高中|7|實用技能學程
+餐旅群|餐飲技術科|私立仰德高中|5|實用技能學程
+餐旅群|烘焙食品科|私立仰德高中|5|實用技能學程
+`;
 
 /* 島上的「群島」分類：學術群拆成普通科與綜合高中，家長比較好理解 */
 const CATS=[
@@ -638,7 +648,8 @@ const CHANYE=new Set(["板金科","照顧服務科","園藝科","畜產保健科
 const CHANYE_TIP="產業特殊需求類科：國教署依技術傳承、人力需求、投資成本與產業發展指定的科別。";
 const cyTag=d=>CHANYE.has(d)?` <span class="cy" title="${CHANYE_TIP}">產特</span>`:"";
 
-const catOf=(g,d)=>g==="學術群"?(d==="綜合高中"?"comp":"gen"):CATS.find(c=>c.name===g).id;
+const catOf=(g,d)=>g==="學術群"?(d==="綜合高中"?"comp":"gen"):g==="商業群"?"biz":CATS.find(c=>c.name===g).id;
+const SY_TIP="實用技能學程：以實作技能為主、學科比重較低的技術型高中課程，修畢同樣取得高中職畢業證書。";
 const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
 
 /* 學校位置（約略座標）；approx 代表尚待確認 */
@@ -1208,7 +1219,7 @@ function renderTable(){
   const t=state.school?state.school:state.cat?CAT[state.cat].name:state.verb!==null?`喜歡「${VERBS[state.verb].v}」`:state.q?`搜尋「${state.q}」`:"全部開缺科別";
   const sum=rows.reduce((a,r)=>a+r.n,0);
   document.getElementById("tblTitle").textContent=`${t}｜${rows.length} 個科別、${sum} 個名額`;
-  document.getElementById("tbody").innerHTML=rows.map(r=>`<tr class="clk" data-s="${r.s}"><td><span class="gdot" style="background:${CAT[r.cat].c}"></span>${CAT[r.cat].name}</td><td>${r.d}</td><td><a class="link" href="${siteOf(r.s)}" target="_blank" rel="noopener" title="${SITES[r.s]?"前往學校官網":"搜尋學校官網"}">${r.s}</a></td><td>${BYNAME[r.s].town}</td>${home?`<td class="n">${fmtKm(km(BYNAME[r.s]))}</td>`:""}<td class="n">${r.n}</td><td>${[r.note,CHANYE.has(r.d)?`<span class="cy" title="${CHANYE_TIP}">產特</span>`:""].filter(Boolean).join(" ")}</td><td>${wishBtn(r,true)}</td></tr>`).join("")||`<tr><td colspan="8">沒有符合的科別，換個群別試試。</td></tr>`;
+  document.getElementById("tbody").innerHTML=rows.map(r=>`<tr class="clk" data-s="${r.s}"><td><span class="gdot" style="background:${CAT[r.cat].c}"></span>${r.g==="商業群"?r.g:CAT[r.cat].name}</td><td>${r.d}</td><td><a class="link" href="${siteOf(r.s)}" target="_blank" rel="noopener" title="${SITES[r.s]?"前往學校官網":"搜尋學校官網"}">${r.s}</a></td><td>${BYNAME[r.s].town}</td>${home?`<td class="n">${fmtKm(km(BYNAME[r.s]))}</td>`:""}<td class="n">${r.n}</td><td>${[r.note,CHANYE.has(r.d)?`<span class="cy" title="${CHANYE_TIP}">產特</span>`:""].filter(Boolean).join(" ")}</td><td>${wishBtn(r,true)}</td></tr>`).join("")||`<tr><td colspan="8">沒有符合的科別，換個群別試試。</td></tr>`;
   document.querySelectorAll("#tbody tr.clk").forEach(tr=>tr.onclick=e=>{if(e.target.closest("a,button"))return;selectSchool(tr.dataset.s);document.querySelector(".mapbox").scrollIntoView({behavior:"smooth",block:"start"})});
 }
 
@@ -1236,6 +1247,7 @@ function renderPanel(act){
       <p class="bus-note">🚌 可參考<a href="${siteOf(s.name)}" target="_blank" rel="noopener">該校網站</a>瀏覽校車相關資訊</p>
       ${s.pending?`<p class="note" style="color:var(--fg)">這是 116 學年新設立的學校，目前不在本次適性輔導安置的名額表中，還不確定是否會開缺。先標在地圖上，方便家長認識位置。</p>`:deptRows(rows,max)}
       ${rows.some(r=>CHANYE.has(r.d))?`<p class="note">「產特」＝${CHANYE_TIP}</p>`:""}
+      ${rows.some(r=>r.note==="實用技能學程")?`<p class="note">${SY_TIP}</p>`:""}
       <div class="routes"><a href="${siteOf(s.name)}" target="_blank" rel="noopener">${SITES[s.name]?"前往學校官網 ↗":"搜尋學校官網 ↗"}</a><a href="${gmap(s.name)}" target="_blank" rel="noopener">在 Google 地圖看位置 ↗</a></div>
       ${Object.keys(sameMap).length?`<div><div class="eyebrow" style="margin-bottom:4px">同科別也開在</div>${Object.entries(sameMap).map(([d,ss])=>`<p class="note"><b>${d}</b>：${ss.map(x=>`<a href="#" class="link" data-s="${x}">${BYNAME[x].short}</a>`).join("、")}</p>`).join("")}</div>`:""}
       <button class="btn" type="button" id="back">← 回到總覽</button>
@@ -1257,8 +1269,9 @@ function renderPanel(act){
       <div class="g-tip">💡 ${gd.tip}</div>
       ${cp?`<div class="g-cmp"><b>看似相近，其實不同</b>${cp.with?`<div class="cmp-row"><span style="--c:${c.c}">${c.name}</span><em>${cp.me}</em></div><div class="cmp-ne">≠</div><div class="cmp-row"><button type="button" class="cmp-go" data-cat="${cp.with}" style="--c:${CAT[cp.with].c}">${CAT[cp.with].name} →</button><em>${cp.other}</em></div>`:""}${cp.ask?`<p>追問：${cp.ask}</p>`:""}</div>`:""}
       <div class="eyebrow" style="margin-top:4px">新竹區這一群開的科別</div>
-      <div class="meta">${depts.map(d=>`<span class="tag">${d}${cyTag(d)}</span>`).join("")}</div>
+      <div class="meta">${depts.map(d=>`<span class="tag">${d}${cyTag(d)}${rows.some(r=>r.d===d&&r.note==="實用技能學程")?"（實用技能學程）":""}</span>`).join("")}</div>
       ${depts.some(d=>CHANYE.has(d))?`<p class="note">「產特」＝${CHANYE_TIP}</p>`:""}
+      ${rows.some(r=>r.note==="實用技能學程")?`<p class="note">${SY_TIP}</p>`:""}
       <div class="eyebrow">開設的學校（點了看位置）</div>
       ${schoolList(Object.entries(per).sort((a,b)=>b[1]-a[1]),v=>v+" 名")}
       ${gd.own?`<p class="note">普通科、綜合高中的介紹為本站補充整理。</p>`:""}`;
