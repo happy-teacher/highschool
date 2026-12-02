@@ -327,6 +327,13 @@ table.wish tr.hit td{background:#ffe9a8;font-weight:700}
 .slide.pdfpage{padding:0;background:#fff}
 .slide.pdfpage::after{display:none}
 .slide.pdfpage img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* 群別比較 */
+.vs{border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--c) 8%,#fff)}
+.vs h3{margin:0;padding:12px 20px;background:var(--c);color:#fff;font-size:26px}
+.vs h3 small{display:block;font-family:var(--f-body);font-size:14px;opacity:.9;margin-top:2px}
+.vs dl{display:grid;grid-template-columns:86px 1fr;gap:8px 12px;padding:14px 20px 16px;font-size:17px;line-height:1.5}
+.vs dt{font-weight:700;color:var(--c)}
 @media print{
   html,body{overflow:visible;background:#fff}
   #viewport{position:static;display:block}
@@ -651,14 +658,43 @@ table.wish tr.hit td{background:#ffe9a8;font-weight:700}
   <div class="kicker">作答後討論・案例 B</div>
   <div class="row" style="align-items:center;gap:16px;margin-bottom:14px"><h2 style="font-size:34px;margin:0"><span style="color:#d13b3b">B</span> 阿哲・竹北市光明六路10號・餐旅群</h2><button type="button" class="reveal">公布答案</button></div>
   <div class="dq"><p class="dqt">B1. 離阿哲家最近的餐旅群科別？</p><div class="opts"><span class="opt ok">私立光復高中 餐飲管理科</span><span class="opt">私立仰德高中 餐飲管理科</span><span class="opt">私立東泰高中 餐飲管理科</span><span class="opt">國立關西高中 餐飲管理科</span></div><p class="dex">💡 光復約 3.7 km；仰德約 5.9 km；東泰、關西都在 15 km 以上。</p></div><div class="dq"><p class="dqt">B2. 光復高中餐飲管理科開幾名？</p><div class="opts"><span class="opt ok">14 名</span><span class="opt">3 名</span><span class="opt">6 名</span><span class="opt">15 名</span></div><p class="dex">💡 光復高中餐飲管理科 14 名。</p></div><div class="dq"><p class="dqt">B3. 新竹區餐旅群名額最多的是哪一所？</p><div class="opts"><span class="opt ok">私立仰德高中（15 名）</span><span class="opt">私立光復高中（14 名）</span><span class="opt">私立東泰高中（6 名）</span><span class="opt">國立關西高中（3 名）</span></div><p class="dex">💡 仰德 15 名最多，離阿哲家約 5.9 km，是第二近的選擇。</p></div>
-  <div class="dtalk">🗣️ <b>討論：</b>最近的光復與名額最多的仰德都是私立學校；選填時除了距離與名額，還要和家長談什麼？</div>
+  <div class="dtalk">🗣️ <b>討論：</b>阿哲愛做菜，該選<b>餐旅群</b>還是<b>食品群</b>？兩群有什麼不同？</div>
 </section>
 
 <section class="slide disc show" data-title="解答 B" style="padding-top:40px;--c:#d13b3b">
   <div class="kicker">解答・案例 B</div>
   <div class="row" style="align-items:center;gap:16px;margin-bottom:14px"><h2 style="font-size:34px;margin:0"><span style="color:#d13b3b">B</span> 阿哲・竹北市光明六路10號・餐旅群</h2><span class="ans-tag">✓ 解答</span></div>
   <div class="dq"><p class="dqt">B1. 離阿哲家最近的餐旅群科別？</p><div class="opts"><span class="opt ok">私立光復高中 餐飲管理科</span><span class="opt">私立仰德高中 餐飲管理科</span><span class="opt">私立東泰高中 餐飲管理科</span><span class="opt">國立關西高中 餐飲管理科</span></div><p class="dex">💡 光復約 3.7 km；仰德約 5.9 km；東泰、關西都在 15 km 以上。</p></div><div class="dq"><p class="dqt">B2. 光復高中餐飲管理科開幾名？</p><div class="opts"><span class="opt ok">14 名</span><span class="opt">3 名</span><span class="opt">6 名</span><span class="opt">15 名</span></div><p class="dex">💡 光復高中餐飲管理科 14 名。</p></div><div class="dq"><p class="dqt">B3. 新竹區餐旅群名額最多的是哪一所？</p><div class="opts"><span class="opt ok">私立仰德高中（15 名）</span><span class="opt">私立光復高中（14 名）</span><span class="opt">私立東泰高中（6 名）</span><span class="opt">國立關西高中（3 名）</span></div><p class="dex">💡 仰德 15 名最多，離阿哲家約 5.9 km，是第二近的選擇。</p></div>
-  <div class="dtalk">🗣️ <b>討論：</b>最近的光復與名額最多的仰德都是私立學校；選填時除了距離與名額，還要和家長談什麼？<div class="dans">💬 <b>參考回應：</b>除了距離與名額，還可以和家長一起看：<b>實習課與證照</b>（廚房設備、檢定輔導）、<b>就學費用</b>（實習材料、刀具與制服等）、<b>通勤方式</b>，以及孩子是喜歡「動手做菜」還是喜歡「被肯定」——再決定兩校的先後順序。</div></div>
+  <div class="dtalk">🗣️ <b>討論：</b>阿哲愛做菜，該選<b>餐旅群</b>還是<b>食品群</b>？兩群有什麼不同？<div class="dans">💬 <b>參考回應：</b><b>餐旅群</b>重在「現場」：做菜、餐飲服務、接待客人，要能接受忙碌與輪班；<b>食品群</b>重在「製程」：依配方穩定量產、保存、包裝與食品安全檢驗。阿哲喜歡被稱讚「好吃」、享受為人做菜，較接近餐旅群（詳見下一頁）。</div></div>
+</section>
+
+<section class="slide" data-title="餐旅群 vs 食品群" style="padding-top:40px">
+  <div class="kicker">解答・案例 B・延伸</div>
+  <h2 style="font-size:38px;margin-bottom:6px">同樣跟「吃」有關：餐旅群 vs 食品群</h2>
+  <p class="muted small" style="margin-bottom:14px">喜歡做菜，不一定適合同一群；先問孩子喜歡的是「現場服務」還是「穩定製作」。</p>
+  <div class="grid2" style="gap:22px">
+    <div class="vs" style="--c:#d13b3b">
+      <h3>🍳 餐旅群<small>家事類・把食物、旅遊與服務串成顧客體驗</small></h3>
+      <dl>
+        <dt>適合誰</dt><dd>喜歡忙碌現場、服務他人，能持續練習並接受輪班</dd>
+        <dt>學什麼</dt><dd>中西餐、烘焙與飲調；餐飲服務與餐廳營運；旅館接待與觀光</dd>
+        <dt>練什麼</dt><dd>備料與標準製餐、餐服接待、團隊協作與現場應變</dd>
+        <dt>未來進路</dt><dd>餐旅觀光相關系；廚務、餐服、烘焙；旅宿接待</dd>
+        <dt>新竹區</dt><dd>餐飲管理科：光復 14、仰德 15、東泰 6、關西 3<br>實用技能學程：餐飲技術科（東泰、仰德）、烘焙食品科（仰德）</dd>
+      </dl>
+    </div>
+    <div class="vs" style="--c:#a8870a">
+      <h3>🧪 食品群<small>農業類・從食材加工到食品安全</small></h3>
+      <dl>
+        <dt>適合誰</dt><dd>不只愛做料理，也喜歡配方、保存、衛生與穩定品質</dd>
+        <dt>學什麼</dt><dd>食品化學與微生物；加工、保存與包裝；食品安全與品質</dd>
+        <dt>練什麼</dt><dd>依配方穩定製作、操作加工設備、檢驗與製程紀錄</dd>
+        <dt>未來進路</dt><dd>食品科學、生技相關系；食品產線、品管檢驗、烘焙研發助理</dd>
+        <dt>新竹區</dt><dd>食品加工科：關西高中 3 名</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="foot">整理自安置學校地圖「群科小百科」（116學年度技術型高中群科介紹）；名額為115學年新竹區名額表。</div>
 </section>
 <section class="slide disc" data-title="作答後討論 C" style="padding-top:40px;--c:#2f6fdb">
   <div class="kicker">作答後討論・案例 C</div>
