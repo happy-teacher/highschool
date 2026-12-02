@@ -374,6 +374,20 @@ table.wish tr.hit td{background:#ffe9a8;font-weight:700}
 .kflow-s .kb{min-width:0;font-size:16.5px;padding:7px 12px}
 .kflow-s .kb small{font-size:14px}
 .kflow-s .krow{gap:10px}
+
+/* 升學時程表 */
+table.ttl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;background:#fff}
+table.ttl th,table.ttl td{border:1.5px solid #2b1a22;text-align:center;padding:6px 3px;line-height:1.35;height:78px;font-size:16px}
+table.ttl th{height:auto;font-family:var(--f-display);font-weight:400;font-size:19px;background:#fff8e6}
+table.ttl th:first-child{border:none;background:none;width:76px}
+table.ttl td.rh{border:none;font-family:var(--f-display);font-size:24px;text-align:center}
+table.ttl td.ex{background:#e6f2dc}
+table.ttl td.rs{background:#e3edf7}
+table.ttl td i{font-style:normal;color:#d6336c}
+table.ttl.one td{height:150px;font-size:26px;font-family:var(--f-display)}
+table.ttl.one th{font-size:26px;padding:10px}
+table.ttl.one td.rh{font-size:30px}
+table.ttl.one th:first-child{width:110px}
 @media print{
   html,body{overflow:visible;background:#fff}
   #viewport{position:static;display:block}
@@ -904,11 +918,18 @@ table.wish tr.hit td{background:#ffe9a8;font-weight:700}
 
 <section class="slide" data-title="Q3 升大學時程" style="padding-top:40px">
   <div class="kicker">高中三問・3　升大學各管道時程</div>
-  <h2 style="font-size:36px;margin-bottom:12px">各升學入徑中，只有「<span class="warm">特考</span>（身障甄試）」是特教生不一樣的管道</h2>
-  <img class="timeline" src="exam-timeline.png" alt="英聽、學測、特考、獨招、分科測驗從10月到8月的時程表">
-  <div class="row" style="gap:16px;margin-top:14px">
-    <div class="card" style="flex:1;padding:14px 20px"><p style="font-size:19px"><b class="acc">英聽・學測・分科：</b>與一般生同一套考試、同一套標準，可申請特殊應考服務。</p></div>
-    <div class="card" style="flex:1;padding:14px 20px;border-color:var(--warm)"><p style="font-size:19px"><b class="warm">特考：</b>3 月考試、4 月公告成績、5/27–6/02 填志願、6/10 放榜。</p></div>
+  <h2 style="font-size:36px;margin-bottom:14px">英聽・學測・獨招・分科：高三一整年的節奏</h2>
+  <table class="ttl "><tr><th></th><th>10月</th><th>11月</th><th>12月</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th></tr><tr><td class="rh" style="color:#6b6b6b">英聽</td><td class="ex">10/17 英聽1<br><i>10/30 成績公告</i></td><td></td><td class="ex">12/12 英聽2<br><i>12/24 成績公告</i></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td class="rh" style="color:#2f6fb3">學測</td><td></td><td></td><td></td><td class="ex">1/22–1/24<br>學測</td><td class="rs"><i>2/25<br>成績公告</i></td><td></td><td></td><td></td><td class="rs"><i>6/10 放榜</i></td><td></td><td></td></tr><tr><td class="rh" style="color:#5a8f29">獨招</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ex">面試<br>（依各校簡章）</td><td class="rs"><i>6/10 放榜</i></td><td></td><td></td></tr><tr><td class="rh" style="color:#c27c00">分科</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ex">7/10–7/11<br>分科測驗<br><i>7/29 成績公告</i></td><td class="rs"><i>8/10 放榜</i></td></tr></table>
+  <div class="card" style="margin-top:16px;padding:14px 20px"><p style="font-size:19px"><b class="acc">英聽・學測・分科：</b>與一般生同一套考試、同一套標準，可申請特殊應考服務。</p></div>
+</section>
+
+<section class="slide" data-title="Q3 特考時程" style="padding-top:40px">
+  <div class="kicker">高中三問・3　特考時程</div>
+  <h2 style="font-size:36px;margin-bottom:14px">只有「<span class="warm">特考</span>（身障甄試）」是特教生不一樣的管道</h2>
+  <table class="ttl one"><tr><th></th><th>3月</th><th>4月</th><th>5月</th><th>6月</th></tr><tr><td class="rh" style="color:#d6336c">特考</td><td class="ex">3/19–3/21<br>特考</td><td class="rs"><i>4/23<br>成績公告</i></td><td class="ex">5/27–6/02<br>填志願</td><td class="rs"><i>6/10<br>放榜</i></td></tr></table>
+  <div class="grid2" style="gap:16px;margin-top:18px">
+    <div class="card frag" style="padding:14px 20px"><p style="font-size:20px">📝 <b>3 月考試、4 月公告成績</b>，依障礙別與類組另外考一場。</p></div>
+    <div class="card frag" style="padding:14px 20px;background:#fff3bf"><p style="font-size:20px">🎯 <b>5/27–6/02 填志願、6/10 放榜</b>，和學測放榜同一天。</p></div>
   </div>
 </section>
 
