@@ -404,16 +404,16 @@ tr.clk:hover td{background:var(--accent-soft)}
   <section class="report" id="report" aria-labelledby="repTitle">
     <div class="rep-head">
       <h3 id="repTitle">發現資料有誤？告訴我</h3>
-      <p class="note">學校位置、名額或網頁操作有問題，都歡迎回報。按下「用 Email 寄出」會開啟您手機或電腦的郵件程式，內容已經幫您填好。</p>
+      <p class="note">學校位置、名額或網頁操作有問題，都歡迎回報；老師需要網站程式碼，也可以從這裡索取。</p>
     </div>
     <form class="rep-form" id="repForm" novalidate>
       <div class="rep-row">
         <label for="repType">問題類型</label>
         <select id="repType">
           <option>學校位置不正確</option>
-          <option>科別或名額資料有誤</option>
-          <option>學校官網連結失效</option>
-          <option>地圖或網頁操作問題</option>
+          <option>名額或科別有誤</option>
+          <option>網頁操作問題</option>
+          <option>索取程式碼</option>
           <option>其他建議</option>
         </select>
       </div>
@@ -421,19 +421,10 @@ tr.clk:hover td{background:var(--accent-soft)}
         <label for="repSchool">相關學校（選填）</label>
         <select id="repSchool"><option value="">不指定</option></select>
       </div>
-      <div class="rep-row rep-wide">
-        <label for="repMsg">說明</label>
-        <textarea id="repMsg" rows="4" placeholder="例如：○○高中的校門其實在火車站另一側；或使用的手機型號與遇到的狀況"></textarea>
+      <div class="rep-acts rep-wide">
+        <a class="rep-send" id="repSend" href="#" target="_blank" rel="noopener">開啟回報表單 ↗</a>
       </div>
-      <div class="rep-row rep-wide">
-        <label for="repFrom">您的稱呼或聯絡方式（選填）</label>
-        <input id="repFrom" type="text" placeholder="方便我回覆您，可不填" autocomplete="off">
-      </div>
-      <div class="rep-acts">
-        <a class="rep-send" id="repSend" href="#">用 Email 寄出</a>
-        <button class="btn" type="button" id="repCopy">複製回報內容</button>
-      </div>
-      <p class="note" id="repNote">如果郵件程式沒有開啟，請按「複製回報內容」，再寄到 <b class="mail" id="repMail">huangyuwen0604@gmail.com</b> <button class="btn mini-btn" type="button" id="mailCopy">複製信箱</button></p>
+      <p class="note rep-wide">會在新分頁開啟 Google 表單，問題類型和學校已經幫您帶入，補上說明後送出即可，不需要登入。</p>
     </form>
   </section>
 
@@ -1266,7 +1257,7 @@ function renderPanel(act){
       <button class="btn" type="button" id="back">← 回到總覽</button>
       <a href="#report" class="link" id="repThis" style="font-size:.88rem">回報這所學校的資料錯誤</a>`;
     panel.querySelectorAll(".to-cat").forEach(x=>x.onclick=()=>{state.cat=x.dataset.cat;state.verb=null;state.school=null;render();panel.scrollIntoView({behavior:"smooth",block:"nearest"})});
-    document.getElementById("repThis").onclick=e=>{e.preventDefault();repSchool.value=s.name;repUpdate();document.getElementById("report").scrollIntoView({behavior:"smooth",block:"start"});document.getElementById("repMsg").focus({preventScroll:true})};
+    document.getElementById("repThis").onclick=e=>{e.preventDefault();repSchool.value=s.name;document.getElementById("repType").value="名額或科別有誤";repUpdate();document.getElementById("report").scrollIntoView({behavior:"smooth",block:"start"});document.getElementById("repSend").focus({preventScroll:true})};
     panel.querySelectorAll("a[data-s]").forEach(a=>a.onclick=e=>{e.preventDefault();selectSchool(a.dataset.s)});
     document.getElementById("back").onclick=()=>{state.school=null;render()};
     return}
@@ -1334,21 +1325,14 @@ function showBoat(){state.school=null;panel.innerHTML=`<div class="eyebrow">你�
 document.getElementById("reset").onclick=()=>{state.dept=null;state.cat=null;state.q="";state.verb=null;state.school=null;setView("all");render()};
 svg.addEventListener("click",e=>{if(dragGuard())return;if(pinMode){placePin(e);return}if(state.school){state.school=null;render()}});
 
-/* ===== 錯誤回報：組成 Email，郵件程式開不了時可複製 ===== */
-const MAILTO="huangyuwen0604@gmail.com";
+/* ===== 錯誤回報：開啟預先填入的 Google 表單 ===== */
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSdmKu8m3BX86OxqTbxfrxOBr-vv8RAvVDE4xbmKV2vZ94MLQw/viewform";
+const FORM_TYPE="entry.642630586",FORM_SCHOOL="entry.1454935894";
 const repSchool=document.getElementById("repSchool");
 SC.forEach(x=>{const o=document.createElement("option");o.value=x.name;o.textContent=x.name;repSchool.appendChild(o)});
-function repText(){
-  const t=document.getElementById("repType").value,sc=repSchool.value,msg=document.getElementById("repMsg").value.trim(),fr=document.getElementById("repFrom").value.trim();
-  return {subject:`【安置地圖回報】${t}${sc?"－"+sc:""}`,
-    body:`問題類型：${t}\n相關學校：${sc||"不指定"}\n\n說明：\n${msg||"（未填寫）"}\n\n回報者：${fr||"（未填寫）"}\n裝置：${navigator.userAgent}\n頁面：${location.href.split("#")[0]}`}}
-function repUpdate(){const r=repText();document.getElementById("repSend").href=`mailto:${MAILTO}?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.body)}`}
-["repType","repSchool","repMsg","repFrom"].forEach(id=>document.getElementById(id).addEventListener("input",repUpdate));
-async function copyText(txt,btn,done){
-  try{await navigator.clipboard.writeText(txt);const o=btn.textContent;btn.textContent=done;setTimeout(()=>btn.textContent=o,1600)}
-  catch(e){document.getElementById("repNote").scrollIntoView({block:"center"});const r=document.createRange();r.selectNodeContents(document.getElementById("repMail"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}}
-document.getElementById("repCopy").onclick=e=>{const r=repText();copyText(`收件人：${MAILTO}\n主旨：${r.subject}\n\n${r.body}`,e.currentTarget,"已複製")};
-document.getElementById("mailCopy").onclick=e=>copyText(MAILTO,e.currentTarget,"已複製");
+function repUpdate(){const q=new URLSearchParams({usp:"pp_url"});q.set(FORM_TYPE,document.getElementById("repType").value);q.set(FORM_SCHOOL,repSchool.value||"不指定");
+  document.getElementById("repSend").href=FORM_URL+"?"+q.toString()}
+["repType","repSchool"].forEach(id=>document.getElementById(id).addEventListener("input",repUpdate));
 document.getElementById("repForm").addEventListener("submit",e=>e.preventDefault());
 repUpdate();
 
