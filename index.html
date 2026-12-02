@@ -341,7 +341,7 @@ tr.clk:hover td{background:var(--accent-soft)}
       <button class="btn" id="clearHome" type="button" hidden>清除</button>
     </div>
     <div class="hb-row">
-      <input id="addr" type="text" placeholder="輸入住址，例如：竹東鎮北興路三段100巷" autocomplete="street-address" enterkeyhint="search">
+      <input id="addr" type="text" placeholder="輸入住址，例如：竹北市光明六路10號" autocomplete="street-address" enterkeyhint="search">
       <button class="btn btn-main" id="geoAddr" type="button">用地址定位</button>
       <button class="btn" id="geoMe" type="button">📍 用我現在的位置</button>
     </div>
@@ -1147,7 +1147,7 @@ async function locateAddr(){
       hit=await geocode(qs[i]);if(hit){level=i;break}}}
   catch(e){noteEl.textContent="目前無法連線查詢住址（預覽頁或網路限制）。請改選鄉鎮，或在地圖上點出家的位置。";geoBtn.disabled=false;geoBtn.textContent="用地址定位";return}
   geoBtn.disabled=false;geoBtn.textContent="用地址定位";
-  if(!hit){noteEl.textContent="找不到這個住址。請確認有寫鄉鎮與路名（例如：竹東鎮北興路三段），或改用「在地圖上點出我家」。";return}
+  if(!hit){noteEl.textContent="找不到這個住址。請確認有寫鄉鎮與路名（例如：竹北市光明六路），或改用「在地圖上點出我家」。";return}
   setHome({lat:hit.lat,lng:hit.lng,town:nearTown(hit.lat,hit.lng),exact:true});flyHome();
   noteEl.textContent=level===0?"已依住址定位。距離是直線估算，實際通勤請按學校卡片裡的「查路線」。"
     :`查不到完整門牌，已定位到「${qs[level].split(",")[0]}」附近，誤差可能有數百公尺。若不準，可按「在地圖上點出我家」微調。`}
