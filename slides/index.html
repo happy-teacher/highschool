@@ -340,7 +340,9 @@ table.wish tr.hit td{background:#ffe9a8;font-weight:700}
 .tipcard .tn{width:56px;height:56px;border-radius:50%;background:var(--c);color:#fff;font-family:var(--f-display);font-size:30px;display:flex;align-items:center;justify-content:center;margin:22px 0 0 24px}
 .tipcard h3{font-size:25px;color:var(--c);margin:14px 24px 10px}
 .tipcard p{font-size:21px;line-height:1.7;margin:0 24px 10px}
-.tips .tipcard{min-height:400px}
+.tips .tipcard{min-height:0}
+.partner{margin-top:16px;background:#fff3bf;border-radius:16px;padding:14px 22px;font-size:20px;line-height:1.6}
+.partner span{display:block;color:#9a6a00;font-weight:700;margin-top:2px}
 
 /* AI 比較 */
 .aicol{border-radius:18px;background:color-mix(in srgb,var(--c) 8%,#fff);overflow:hidden;display:flex;flex-direction:column}
@@ -360,6 +362,14 @@ table.wish tr.hit td{background:#ffe9a8;font-weight:700}
 .kb.green{background:#dcfce7;border-color:#22c55e;color:#14532d}
 .kb.yellow{background:#fef3c7;border-color:#d97706;color:#78350f}
 .ka{color:#888;font-size:18px;line-height:1.1;white-space:pre}
+
+.adapt li{font-size:18px!important;line-height:1.5}
+.adapt li.ef{list-style:none;margin-left:-1em;font-weight:700;color:#d6336c}
+/* 團體中的位置 */
+.place{border-radius:18px;background:color-mix(in srgb,var(--c) 9%,#fff);padding:18px 22px;display:flex;flex-direction:column}
+.place .pi{font-size:40px;line-height:1}
+.place h3{color:var(--c);font-size:23px;margin:10px 0 8px}
+.place p{font-size:18.5px;line-height:1.65}
 @media print{
   html,body{overflow:visible;background:#fff}
   #viewport{position:static;display:block}
@@ -904,8 +914,19 @@ table.wish tr.hit td{background:#ffe9a8;font-weight:700}
   <p class="muted small" style="margin-bottom:16px">我們看過的三種適應樣貌</p>
   <div class="adapt">
     <div class="card" style="--c:#2e9e4f"><div class="face">🌱</div><h3>🌱 找到自己的一片天</h3><ul style="padding-left:1.1em"><li>適應良好</li><li>投入體育活動、專注社團</li><li>有自己的興趣，對學習沒有放棄</li></ul></div>
-    <div class="card" style="--c:#e08a00"><div class="face">🚶</div><h3>🚶 學業落後，但願意上學</h3><ul style="padding-left:1.1em"><li>學習感到無力</li><li>喜歡自由的校風與同儕</li><li>即使學不太來仍願意到校，努力在成績調整中拿到畢業證書</li></ul></div>
-    <div class="card" style="--c:#d6336c"><div class="face">📱</div><h3>📱 失去學習動機</h3><ul style="padding-left:1.1em"><li>學業落後、對學習失去興趣</li><li>沉迷手機，渾渾噩噩勉強拿到畢業證書</li><li>或中途無法適應，選擇休學</li></ul></div>
+    <div class="card" style="--c:#e08a00"><div class="face">🚶</div><h3>🚶 學業落後，但願意上學</h3><ul style="padding-left:1.1em"><li>學習感到無力，但喜歡自由的校風與同儕</li><li>即使學不太來仍願意到校，努力在成績調整中拿到畢業證書</li><li>團隊合作時能<b>選擇適合自己的工作</b>，完成分內工作</li></ul></div>
+    <div class="card" style="--c:#d6336c"><div class="face">📱</div><h3>📱 失去學習動機</h3><ul style="padding-left:1.1em"><li>學業落後、對學習失去興趣</li><li>即使<b>作業簡化、減量</b>，完成動力仍低</li><li>沉迷手機，渾渾噩噩勉強拿到畢業證書</li><li>或中途無法適應，選擇休學、自學</li><li class="ef">→ 自我效能低</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" data-title="延伸：在團體中找到自己的位置" style="padding-top:40px">
+  <div class="kicker">高中三問・延伸思考</div>
+  <h2 style="font-size:36px;margin-bottom:8px">學業落後但願意上學：在團體中找到自己的位置</h2>
+  <p class="muted small" style="margin-bottom:16px">了解自己的特質，懂得取捨、選擇適合自己的角色</p>
+  <div class="grid3">
+    <div class="place frag" style="--c:#2f6fb3"><div class="pi">🔬</div><h3>小組探究：明確分工</h3><p>高中有很多探究課程，需要小組做實驗、完成報告。擅長<b>找資料、上台口述報告</b>，分工明確時就能完成分內工作。</p></div>
+    <div class="place frag" style="--c:#e08a00"><div class="pi">📣</div><h3>啦啦隊：選擇抬人</h3><p>不喜歡跳啦啦隊，但選擇<b>負責抬人</b>，可以減少跳舞的時間，一樣參與團體活動 XD</p></div>
+    <div class="place frag" style="--c:#2e9e4f"><div class="pi">📋</div><h3>當幹部：懂得取捨</h3><p>想當很多幹部，取捨後發現時間有限。副班長要登記遲到缺曠，容易和同儕衝突，所以<b>自願擔任學藝股長</b>，發揮擅長記錄與繳交資料的特質。</p></div>
   </div>
 </section>
 
@@ -941,6 +962,7 @@ table.wish tr.hit td{background:#ffe9a8;font-weight:700}
     <div class="tipcard frag" style="--c:#e08a00"><div class="tn">2</div><h3>高中會提供考試調整</h3><p>提供<b>特殊試場</b>，提升作答表現與動機。</p><p>平時與定期評量可<b class="hl">依需求調整，提供特殊考試服務</b>。</p></div>
     <div class="tipcard frag" style="--c:#2e9e4f"><div class="tn">3</div><h3>適應關鍵在學習心態</h3><p>能否良好適應，仍看學生的<b>學習心態</b>。</p><p>需要練習<b class="hl">自我決策</b>，以及<b class="hl">自主、獨立完成</b>事情。</p></div>
   </div>
+  <div class="partner frag">🤝 <b>成為孩子的生涯合夥人</b>：接受孩子的本質，保持好奇、多聽孩子的想法（雖然這真的很難，畢竟父母的角色本來就有衝突）。<span>沒有人能預測未來哪個科系會熱門。</span></div>
 </section>
 
 
