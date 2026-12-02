@@ -341,6 +341,14 @@ table.wish tr.hit td{background:#ffe9a8;font-weight:700}
 .tipcard h3{font-size:25px;color:var(--c);margin:14px 24px 10px}
 .tipcard p{font-size:21px;line-height:1.7;margin:0 24px 10px}
 .tips .tipcard{min-height:400px}
+
+/* AI 比較 */
+.aicol{border-radius:18px;background:color-mix(in srgb,var(--c) 8%,#fff);overflow:hidden;display:flex;flex-direction:column}
+.aihead{display:flex;align-items:center;gap:10px;background:var(--c);color:#fff;padding:10px 18px;font-family:var(--f-display);font-size:22px}
+.aihead span{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;font-size:18px}
+.aishot{height:270px;overflow:hidden;margin:12px 16px 0;border-radius:10px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.aishot img{width:100%;display:block}
+.aicol p{font-size:17.5px;line-height:1.55;padding:10px 18px 14px}
 @media print{
   html,body{overflow:visible;background:#fff}
   #viewport{position:static;display:block}
@@ -565,6 +573,25 @@ table.wish tr.hit td{background:#ffe9a8;font-weight:700}
     <li><i>4</i><span style="font-size:25px">📚 高中繼續像國中一樣<b>念書、寫作業、準備升學考試</b>，會不會很排斥？</span></li>
     <li><i>5</i><span style="font-size:25px">🧭 畢業後想<b>就業</b>還是<b>升學</b>？</span></li>
   </ul>
+</section>
+
+<section class="slide" data-title="善用 AI 比較科別" style="padding-top:40px">
+  <div class="kicker">輔導工具</div>
+  <h2 style="font-size:38px;margin-bottom:6px">善用 AI 比較科別：先給資料，再提問</h2>
+  <p class="muted small" style="margin-bottom:14px">以「新竹高工 機械科 vs 機械加工科（實用技能學程）」為例</p>
+  <div class="grid2" style="gap:22px">
+    <div class="aicol frag" style="--c:#8a8a8a">
+      <div class="aihead"><span>A</span>直接問 AI</div>
+      <div class="aishot"><img src="ai-ask-plain.png" alt="直接詢問 AI 兩科差異的回答畫面"></div>
+      <p>回答較籠統：「國英數較多／相對較少」「實習多／比重更高」，<b>沒有具體數字</b>。</p>
+    </div>
+    <div class="aicol frag" style="--c:#2e9e4f">
+      <div class="aihead"><span>B</span>上傳兩科課程計畫 PDF 再問</div>
+      <div class="aishot"><img src="ai-ask-pdf.png" alt="上傳兩份課程計畫後 AI 的比較畫面"></div>
+      <p>依學校實際課程計畫比較：實習占比 <b class="hl">34.0% → 52.1%</b>，三年都是 188 學分。</p>
+    </div>
+  </div>
+  <p class="frag" style="margin-top:14px;font-size:20px">💡 課程計畫可到各校網站的「課程計畫書」下載；AI 整理後仍要<b>回頭核對原始文件</b>，下一頁就是整理後的比較。</p>
 </section>
 
 <!-- 機械科 vs 機械加工科（PDF） -->
