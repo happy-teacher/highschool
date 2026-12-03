@@ -388,6 +388,17 @@ table.ttl.one td{height:150px;font-size:26px;font-family:var(--f-display)}
 table.ttl.one th{font-size:26px;padding:10px}
 table.ttl.one td.rh{font-size:30px}
 table.ttl.one th:first-child{width:110px}
+
+/* 地圖怎麼做出來的 */
+.howrow{display:flex;align-items:stretch;gap:10px}
+.howcard{flex:1;border-radius:18px;background:color-mix(in srgb,var(--c) 8%,#fff);padding:16px 18px;display:flex;flex-direction:column}
+.hicon{width:56px;height:56px;border-radius:50%;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:28px}
+.howcard h3{color:var(--c);font-size:24px;margin:10px 0 8px}
+.howcard h3 small{display:block;font-family:var(--f-body);font-size:14px;color:var(--muted);margin-top:2px}
+.howcard p{font-size:16.5px;line-height:1.6;margin-bottom:6px}
+.howcard q{display:block;background:#fff;border-radius:10px;padding:6px 10px;margin-top:4px;font-size:15.5px;quotes:"「" "」"}
+.howcard code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#fff;border-radius:8px;padding:3px 8px}
+.harrow{align-self:center;font-size:28px;color:#bbb}
 @media print{
   html,body{overflow:visible;background:#fff}
   #viewport{position:static;display:block}
@@ -634,6 +645,36 @@ table.ttl.one th:first-child{width:110px}
     </div>
   </div>
   <div class="foot">資料來源：尋嘗日職涯工作室官方網站。</div>
+</section>
+
+<section class="slide" data-title="地圖怎麼做出來的：Claude＋GitHub" style="padding-top:40px">
+  <div class="kicker">幕後花絮</div>
+  <h2 style="font-size:38px;margin-bottom:6px">安置學校地圖是怎麼做出來的？</h2>
+  <p class="muted small" style="margin-bottom:16px">不會寫程式也可以：用中文跟 AI 對話做網頁，再免費放上網路</p>
+  <div class="howrow">
+    <div class="howcard frag" style="--c:#c96442">
+      <div class="hicon">💬</div>
+      <h3>① Claude<small>AI 對話助理（claude.ai）</small></h3>
+      <p>用中文說出需求，例如：<br><q>幫我做一個網頁，家長輸入住址，就能看到新竹區安置學校離家多遠。</q></p>
+      <p>AI 會寫好網頁程式；想改什麼，<b>繼續用說的</b>就好。</p>
+    </div>
+    <div class="harrow">→</div>
+    <div class="howcard frag" style="--c:#24292f">
+      <div class="hicon">📦</div>
+      <h3>② GitHub<small>存放網頁檔案的雲端空間</small></h3>
+      <p>像是放程式的<b>雲端資料夾</b>，每次修改都會留下紀錄，改壞了也能找回舊版本。</p>
+      <p>免費註冊帳號即可使用。</p>
+    </div>
+    <div class="harrow">→</div>
+    <div class="howcard frag" style="--c:#2e9e4f">
+      <div class="hicon">🌐</div>
+      <h3>③ GitHub Pages<small>把檔案變成網址</small></h3>
+      <p>在設定中開啟 Pages，就會得到一個<b>可以分享的網址</b>，例如：</p>
+      <p><code>happy-teacher.github.io/highschool</code></p>
+      <p>家長用手機、電腦都能開。</p>
+    </div>
+  </div>
+  <p class="frag" style="margin-top:14px;font-size:19px">💡 今天的簡報、研習資源頁、試用表單的程式，也都是這樣和 AI 一起完成的；內容正確性仍要<b>自己對照簡章檢查</b>。</p>
 </section>
 
 <section class="slide" data-title="善用 AI 比較科別" style="padding-top:40px">
