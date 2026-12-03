@@ -817,7 +817,7 @@ table.ttl.one th:first-child{width:110px}
     <div style="flex:1"><a class="url " href="https://happy-teacher.github.io/highschool/" target="_blank" rel="noopener"><span class="ic">🔗</span><span class="u">happy-teacher.github.io/highschool/</span><span class="go">開啟 ↗</span></a></div>
     <div style="flex:1"><a class="url formlink" href="#" target="_blank" rel="noopener"><span class="ic">✍️</span><span class="u formtxt">（回饋表單網址待補）</span><span class="go">填寫 ↗</span></a></div>
   </div>
-  <p class="warm" style="margin-top:18px;font-size:22px;font-family:var(--f-display)">🎁 填寫回饋就能參加抽獎，抽出三位老師送小獎品！</p>
+  <p class="warm" style="margin-top:18px;font-size:22px;font-family:var(--f-display)">🎁 填寫回饋就能參加抽獎，抽出兩位老師送小獎品！</p>
 </section>
 
 <!-- 11 情境卡 -->
@@ -928,12 +928,12 @@ table.ttl.one th:first-child{width:110px}
     <div class="card" style="text-align:center"><div style="font-size:56px">🧩</div><h3>希望網站可以修改的地方</h3><p>針對網站有什麼建議，或希望網站再加什麼？</p></div>
   </div>
   <div style="margin-top:24px"><a class="url big w formlink" href="#" target="_blank" rel="noopener"><span class="ic">✍️</span><span class="u formtxt">（回饋表單網址待補）</span><span class="go">填寫 ↗</span></a></div>
-  <p class="warm" style="margin-top:14px;text-align:center;font-size:22px;font-family:var(--f-display)">🎁 填完就能參加抽獎，三位老師送小獎品！</p>
+  <p class="warm" style="margin-top:14px;text-align:center;font-size:22px;font-family:var(--f-display)">🎁 填完就能參加抽獎，兩位老師送小獎品！</p>
 </section>
 
 <section class="slide" data-title="小獎品抽獎">
   <div class="kicker">🎁 小獎品抽獎</div>
-  <h2>抽出三位老師送小獎品</h2>
+  <h2>抽出兩位老師送小獎品</h2>
   <div class="lot">
     <p class="small muted" style="margin-bottom:8px">把回覆試算表中「您的稱呼」那一欄複製貼上（一行一位）：</p>
     <textarea id="lotNames" placeholder="王老師&#10;李老師&#10;陳老師&#10;…"></textarea>
@@ -1201,7 +1201,7 @@ table.ttl.one th:first-child{width:110px}
     names=names.filter(function(n,i){return names.indexOf(n)===i;});
     if(names.length===0){lotWin.innerHTML='<p class="muted">請先貼上名單</p>';return;}
     var pick=names.slice();for(var i=pick.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=pick[i];pick[i]=pick[j];pick[j]=x;}
-    pick=pick.slice(0,3);lotWin.innerHTML='';
+    pick=pick.slice(0,2);lotWin.innerHTML='';
     pick.forEach(function(n,k){setTimeout(function(){var d=document.createElement('div');d.className='win';d.innerHTML='<small>第 '+(k+1)+' 位</small>'+n.replace(/[<>&]/g,'');lotWin.appendChild(d);},700*(k+1));});
   };
   document.getElementById('lotClear').onclick=function(){lotNames.value='';lotWin.innerHTML='';};
