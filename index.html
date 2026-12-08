@@ -8,6 +8,7 @@
 <title>115學年新竹區適性安置高級中等學校地圖</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <style>
 /* Layout: 島嶼地圖為主舞台（左），學校／群別說明卡在右；手機上下堆疊，最下方是可篩選的完整名額表 */
 :root{
@@ -327,6 +328,43 @@ tr.clk:hover td{background:var(--accent-soft)}
 .wave{animation:drift 9s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateX(14px)}}
 @media (prefers-reduced-motion:reduce){.link-line,.wave,.cloud,.school.lit .glow{animation:none}.bob{transition:none}}
+
+/* 真實地圖（Leaflet + OpenStreetMap） */
+#lmap{position:absolute;inset:0;z-index:1;background:#e6eef0;font-family:var(--f-body,inherit)}
+.mapbox.real #map{visibility:hidden}
+.mapbox.real .phase,.mapbox.real .compass{display:none}
+.maptools,.sidectl,.hint,.fullpill,.coop,.fullcat,.mini,.phase,.basesel{z-index:5}
+.basesel{position:absolute;left:12px;bottom:12px;display:flex;gap:2px;padding:4px;border-radius:999px;background:var(--ctl);box-shadow:var(--shadow-sm);font-family:var(--f-display);font-size:.82rem}
+.basesel button{font:inherit;border:0;background:transparent;color:var(--ctl-fg);border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.basesel button:hover{background:var(--ctl-hover)}
+.basesel button[aria-pressed="true"]{background:var(--on);color:var(--on-fg);font-weight:700}
+.basesel button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{bottom:56px}
+.mapbox.full .basesel{bottom:calc(12px + env(safe-area-inset-bottom,0px));left:calc(12px + env(safe-area-inset-left,0px))}
+.mapbox.full.has-mini .basesel{display:none}
+.pinning #lmap,.pinning #lmap .leaflet-interactive{cursor:crosshair}
+#lmap .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.8)}
+.lm-school{overflow:visible}
+.lm-ring{transition:transform .2s ease,opacity .2s;transform-origin:50% 50%;transform:scale(var(--k,1));filter:drop-shadow(0 2px 2px rgba(40,40,20,.3))}
+.lm-ring svg{display:block;font-family:var(--f-display)}
+.lm-pill{display:none;position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);white-space:nowrap;background:#fff;color:#2a2a22;border-radius:12px;padding:1px 10px;font:700 13px/1.5 var(--f-display);box-shadow:0 1px 4px rgba(0,0,0,.25);text-align:center;pointer-events:none}
+.lm-d{display:block;font-size:11px;color:#c2541c;font-variant-numeric:tabular-nums}
+.lm-d:empty{display:none}
+.lm-school.show .lm-pill{display:block}
+.lm-school.dim{opacity:.2}
+.lm-school.lit .lm-ring{transform:scale(calc(var(--k,1)*1.25));filter:drop-shadow(0 0 7px var(--lit)) drop-shadow(0 0 3px var(--lit))}
+.lm-school.sel .lm-ring{transform:scale(calc(var(--k,1)*1.45))}
+.lm-school.sel .lm-pill{background:#ff7a45;color:#fff}
+.lm-school.sel .lm-d{color:#fff}
+#lmap.has-sel .lm-school:not(.sel){opacity:.3}
+.lm-st i{display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #e8554e;font-style:normal;font-size:11px;box-sizing:border-box}
+.lm-st span{display:none;position:absolute;left:50%;bottom:calc(100% + 1px);transform:translateX(-50%);white-space:nowrap;font:700 12px var(--f-display);color:#c0443e;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.lm-st.major span,#lmap.st-names .lm-st span{display:block}
+.lm-home{text-align:center}
+.lm-home svg{display:block;margin:0 auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.lm-home span{font:700 12px var(--f-display);color:#2a2a22;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.lm-ringlbl{font:700 12px var(--f-display);color:#c2541c;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap}
+@media (max-width:640px){.basesel{font-size:.76rem;padding:3px}.basesel button{padding:4px 8px}.mapbox:not(.full) .basesel{left:auto;right:8px;bottom:22px}}
 </style>
 </head>
 <body>
@@ -369,6 +407,8 @@ tr.clk:hover td{background:var(--accent-soft)}
   <div class="stage">
     <div class="mapbox">
       <svg id="map" viewBox="0 0 1000 826" role="img" aria-label="新竹縣市高級中等學校分布地圖"></svg>
+      <div id="lmap" hidden role="region" aria-label="新竹縣市高級中等學校真實地圖"></div>
+      <div class="basesel" id="baseSel" role="group" aria-label="底圖"><button type="button" data-base="real" aria-pressed="true">🗺 真實地圖</button><button type="button" data-base="art" aria-pressed="false">🏝 插畫地圖</button></div>
       <div class="maptools" role="group" aria-label="地圖範圍">
         <button class="seg" data-zoom="all" aria-pressed="true" type="button">大新竹</button>
         <button class="seg" data-zoom="city" aria-pressed="false" type="button">竹市</button>
@@ -442,6 +482,7 @@ tr.clk:hover td{background:var(--accent-soft)}
   </footer>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 const RAW=`設計群|室內空間設計科|國立新竹高工|5|
 設計群|廣告設計科|私立義民高中|5|
@@ -1449,6 +1490,93 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!wishPanel.hidden)o
 home=(store.get("isle-addr")||"").trim()?store.get("isle-home"):null;if(!home)store.set("isle-home",null);if(home&&home.town)townSel.value=home.town;
 drawHome();scaleNodes();render();renderWish();
 setTimeout(()=>{const h=document.getElementById("hint");h.style.opacity=0;setTimeout(()=>h.hidden=true,700)},7000);
+/* ===== 真實地圖（OpenStreetMap）＋插畫地圖切換 ===== */
+const LM=(function(){
+  const ok=typeof L!=="undefined";
+  const box=document.getElementById("lmap"),baseSel=document.getElementById("baseSel");
+  if(!ok){baseSel.hidden=true;return{on:()=>false,sync(){},home(){},view(){},sel(){},size(){}}}
+  const touch=matchMedia("(pointer:coarse)").matches;
+  let mode=store.get("isle-base")||"real";
+  const map=L.map(box,{zoomControl:false,attributionControl:true,minZoom:9,maxZoom:18,zoomSnap:.25,
+    maxBounds:[[24.30,120.55],[25.25,121.60]],scrollWheelZoom:true,dragging:!touch,tap:false});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者'}).addTo(map);
+  map.attributionControl.setPrefix(false);
+  const toLL=(x,y)=>[LAT1-y/KY,x/KX+LNG0];
+  const bnd=v=>L.latLngBounds(toLL(v[0],v[1]+v[3]),toLL(v[0]+v[2],v[1]));
+  let fitted=false;
+  const allB=L.latLngBounds(SC.map(s=>[s.lat,s.lng])).pad(.08);
+  const vB=k=>k==="all"?allB:bnd(VIEWS[k]);
+  /* 學校圖示：沿用插畫地圖的彩色圓環（各群名額比例） */
+  const icons={},marks={};
+  function ringSvg(s){const r=Math.round(13+Math.sqrt(s.total)*1.0),R=r+5,W=R*2+4,C=2*Math.PI*r;let off=0,arcs="";
+    CATS.forEach(c=>{const n=s.bycat&&s.bycat[c.id];if(!n)return;const len=n/s.total*C;
+      arcs+=`<circle r="${r}" fill="none" stroke="${c.c}" stroke-width="8" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90)"/>`;off+=len});
+    if(s.pending)arcs+=`<circle r="${r}" fill="none" stroke="#9fb3ba" stroke-width="4" stroke-dasharray="5 4"/>`;
+    return{W,svg:`<svg width="${W}" height="${W}" viewBox="${-W/2} ${-W/2} ${W} ${W}" aria-hidden="true"><circle r="${R}" fill="#fff"/>${arcs}<circle r="${r-4}" fill="#fffaf0"/><text y="4.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2a2a22">${ABBR[s.name]}</text></svg>`}}
+  SC.forEach(s=>{const{W,svg}=ringSvg(s);
+    const ic=L.divIcon({className:"lm-school",iconSize:[W,W],iconAnchor:[W/2,W/2],
+      html:`<div class="lm-ring">${svg}</div><div class="lm-pill"><b>${s.short}</b><span class="lm-d"></span></div>`});
+    const m=L.marker([s.lat,s.lng],{icon:ic,keyboard:true,title:s.name,riseOnHover:true}).addTo(map);
+    m.on("click",()=>{if(pinMode)return;selectSchool(s.name)});
+    m.on("mouseover",()=>{hover=s.name;sync()});m.on("mouseout",()=>{hover=null;sync()});
+    marks[s.name]=m});
+  /* 火車站 */
+  const stLayer=L.layerGroup().addTo(map);
+  STATIONS.forEach(([n])=>{const s=ST[n];
+    L.marker([s.lat,s.lng],{interactive:false,keyboard:false,icon:L.divIcon({className:"lm-st"+(s.major?" major":""),iconSize:[20,20],iconAnchor:[10,10],
+      html:`<i>🚆</i><span>${n}站</span>`})}).addTo(stLayer)});
+  /* 我家、距離圈、到各校的虛線 */
+  const homeLayer=L.layerGroup().addTo(map);
+  function drawH(){homeLayer.clearLayers();if(!home)return;
+    [5,10,20].forEach(k=>{L.circle([home.lat,home.lng],{radius:k*1000,color:"#ff7a45",weight:2,dashArray:"5 7",fill:false,interactive:false}).addTo(homeLayer);
+      L.marker([home.lat+k/111*.71,home.lng+k/101*.71],{interactive:false,icon:L.divIcon({className:"lm-ringlbl",iconSize:[60,18],iconAnchor:[0,9],html:k+" 公里"})}).addTo(homeLayer)});
+    L.marker([home.lat,home.lng],{interactive:false,zIndexOffset:900,icon:L.divIcon({className:"lm-home",iconSize:[40,46],iconAnchor:[20,26],
+      html:`<svg width="40" height="34" viewBox="-20 -22 40 34" aria-hidden="true"><path d="M0,-20 L16,-6 L12,-6 L12,10 L-12,10 L-12,-6 L-16,-6Z" fill="#ff7a45" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><rect x="-4" y="0" width="8" height="10" fill="#fff"/></svg><span>我家</span>`})}).addTo(homeLayer);
+    lines=L.layerGroup().addTo(homeLayer)}
+  let lines=null;
+  function sync(){if(mode!=="real")return;
+    const act=activeSchools(),filtering=state.cat||state.q||state.verb!==null,z=map.getZoom();box.style.setProperty("--k",Math.max(.55,Math.min(1,(z-9.5)/3.5)).toFixed(2));
+    const lit=state.cat?CAT[state.cat].c:state.verb!==null?"#ff8a4c":"#ffd36b";box.style.setProperty("--lit",lit);
+    box.classList.toggle("has-sel",!!state.school);
+    if(lines){lines.clearLayers();if(home)SC.forEach(s=>{if(filtering&&!act.has(s.name))return;const hot=s.name===hover||s.name===state.school;
+      L.polyline([[home.lat,home.lng],[s.lat,s.lng]],{color:hot?"#ff7a45":"#3d6b78",weight:hot?3:1.5,opacity:hot?1:.55,dashArray:"4 7",interactive:false}).addTo(lines)})}
+    SC.forEach(s=>{const el_=marks[s.name].getElement();if(!el_)return;
+      const isA=act.has(s.name),sel=state.school===s.name;
+      el_.classList.toggle("dim",!!filtering&&!isA);el_.classList.toggle("lit",!!filtering&&isA);el_.classList.toggle("sel",sel);
+      el_.classList.toggle("show",z>=12.5||sel||s.name===hover||(!!filtering&&isA&&z>=11));
+      const d=el_.querySelector(".lm-d");d.textContent=home?"離家 "+(km(s)<1?Math.max(100,Math.round(km(s)*10)*100)+" m":km(s).toFixed(1)+" km"):"";
+      marks[s.name].setZIndexOffset(sel?1000:isA&&filtering?500:0)});
+    box.classList.toggle("st-names",z>=12.5)}
+  map.on("zoomend",sync);
+  map.on("click",e=>{if(!pinMode)return;const{lat,lng}=e.latlng;
+    const near=TOWN_PTS.reduce((b,t)=>{const d=Math.hypot(t[1]-lat,(t[2]-lng)*.9);return!b||d<b.d?{t,d}:b},null);
+    pinMode=false;pinBtn.setAttribute("aria-pressed",false);mapbox.classList.remove("pinning");
+    setHome({lat,lng,town:near.t[0],exact:true});
+    document.getElementById("homeNote").textContent="已標出家的位置。距離是地圖直線估算，實際通勤請按學校卡片裡的「查路線」。"});
+  function size(){setTimeout(()=>{map.invalidateSize();if(!fitted&&box.clientWidth){fitted=true;map.fitBounds(allB,{animate:false});sync()}if(touch){isFull()?map.dragging.enable():map.dragging.disable()}},60)}
+  function setMode(m){mode=m;store.set("isle-base",m);
+    mapbox.classList.toggle("real",m==="real");box.hidden=m!=="real";
+    baseSel.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.base===m));
+    if(m==="real"){size();drawH();sync()}else{scaleNodes()}}
+  baseSel.querySelectorAll("button").forEach(b=>b.onclick=()=>setMode(b.dataset.base));
+  /* 讓原本的按鈕在真實地圖也能用 */
+  const zi=document.getElementById("zin").onclick,zo=document.getElementById("zout").onclick;
+  document.getElementById("zin").onclick=e=>mode==="real"?map.zoomIn():zi(e);
+  document.getElementById("zout").onclick=e=>mode==="real"?map.zoomOut():zo(e);
+  const rb=document.getElementById("railBtn"),rbo=rb.onclick;
+  rb.onclick=e=>{rbo(e);const on=rb.getAttribute("aria-pressed")==="true";on?stLayer.addTo(map):stLayer.remove()};
+  setMode(mode);
+  return{on:()=>mode==="real",sync,home:drawH,size,
+    view(key){if(mode==="real"&&VIEWS[key])map.flyToBounds(vB(key),{duration:.6,maxZoom:15})},
+    sel(n){if(mode!=="real"||!n)return;const s=BYNAME[n];map.panInside([s.lat,s.lng],{padding:[60,60]})}};
+})();
+{const _render=render;render=function(){_render();LM.sync()};
+ const _drawHome=drawHome;drawHome=function(){_drawHome();LM.home();LM.sync()};
+ const _setView=setView;setView=function(k){_setView(k);LM.view(k)};
+ const _sel=selectSchool;selectSchool=function(n){_sel(n);LM.sel(n)};
+ const _full=setFull;setFull=function(on){_full(on);LM.size()};
+ LM.home();LM.sync()}
 </script>
 </body>
 </html>
