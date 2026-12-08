@@ -1499,8 +1499,12 @@ const LM=(function(){
   let mode=store.get("isle-base")||"real";
   const map=L.map(box,{zoomControl:false,attributionControl:true,minZoom:9,maxZoom:18,zoomSnap:.25,
     maxBounds:[[24.30,120.55],[25.25,121.60]],scrollWheelZoom:true,dragging:!touch,tap:false});
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者'}).addTo(map);
+  const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 貢獻者'})
+  // 圖磚載不到（例如在不允許外部圖片的預覽環境）時，自動改回插畫地圖
+  let tOk=0,tErr=0;tiles.on("tileload",()=>tOk++);tiles.on("tileerror",()=>{tErr++;
+    if(!tOk&&tErr>=4&&mode==="real"){setMode("art");store.set("isle-base","real");baseSel.hidden=true}});
+  tiles.addTo(map);
   map.attributionControl.setPrefix(false);
   const toLL=(x,y)=>[LAT1-y/KY,x/KX+LNG0];
   const bnd=v=>L.latLngBounds(toLL(v[0],v[1]+v[3]),toLL(v[0]+v[2],v[1]));
